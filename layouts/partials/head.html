@@ -8,7 +8,9 @@
 
 {{- /* Description */ -}}
 {{- $desc := "" -}}
-{{- with .Description }}{{ $desc = . }}{{ else }}
+{{- with .Description }}{{ $desc = . }}{{ end -}}
+{{- if not $desc }}{{ with .RawSummary }}{{ $desc = . }}{{ end }}{{ end -}}
+{{- if not $desc }}
   {{- if .IsPage }}{{ $desc = .Summary | plainify | truncate 160 }}{{ else }}{{ $desc = $s.Params.description }}{{ end -}}
 {{- end -}}
 <meta name="description" content="{{ $desc | plainify | chomp }}">
@@ -75,7 +77,7 @@
        cover is used here even though it is never rendered. Falls back to a
        site-wide image. Resized to 1200x630, the size every platform expects. */ -}}
 {{- $og := "" -}}
-{{- with .Params.cover }}{{ $og = .image }}{{ end -}}
+{{- with .Params.cover }}{{ if reflect.IsMap . }}{{ $og = .image }}{{ end }}{{ end -}}
 {{- if not $og -}}
   {{- $imgs := .Params.images | default $s.Params.images -}}
   {{- if $imgs }}{{ $og = index $imgs 0 }}{{ end -}}
@@ -92,7 +94,7 @@
     {{- else -}}
       {{- /* Emitting a URL for a file that is not there gives every share a
              broken preview card, which is worse than having none. */ -}}
-      {{- warnf "nuno: og:image not found, omitting social preview: %s" . -}}
+      {{- warnf "maxos: og:image not found, omitting social preview: %s" . -}}
     {{- end -}}
   {{- end -}}
 {{- end -}}
@@ -110,7 +112,7 @@
 {{- $ground := $s.Params.ground | default "brown" -}}
 <script>
 (function(){var d=document.documentElement,s;try{s=localStorage}catch(e){}
-var t=s&&s.getItem('nuno-theme'),g=s&&s.getItem('nuno-ground'),f={{ $fallback }};
+var t=s&&s.getItem('maxos-theme'),g=s&&s.getItem('maxos-ground'),f={{ $fallback }};
 if(t!=='light'&&t!=='dark'){t=(f==='light'||f==='dark')?f:(matchMedia('(prefers-color-scheme: light)').matches?'light':'dark')}
 if(g!=='brown'&&g!=='green'){g={{ $ground }}}
 d.setAttribute('data-theme',t);d.setAttribute('data-ground',g);d.style.colorScheme=t})();
@@ -128,12 +130,69 @@ d.setAttribute('data-theme',t);d.setAttribute('data-ground',g);d.style.colorSche
 {{- /* Fonts */ -}}
 <link rel="preload" href="{{ "fonts/nunito-latin.woff2" | relURL }}" as="font" type="font/woff2" crossorigin>
 
+{{- /* Chinese font subsets. The CSS is a separate fingerprinted file because
+       101 @font-face rules are too large to inline into every response. It is
+       emitted only where Chinese glyphs can appear: a Chinese language, any
+       configured Chinese language (so language labels stay consistent), or
+       Han characters in the page's own markdown. */ -}}
+{{- $currentLang := lower (.Site.Language.Lang | default "") -}}
+{{- $currentLocale := lower (.Site.Language.Locale | default "") -}}
+{{- $hasZh := or (hasPrefix $currentLang "zh") (hasPrefix $currentLocale "zh") -}}
+{{- if not $hasZh -}}
+  {{- range .Site.Home.AllTranslations -}}
+    {{- if or (hasPrefix (lower .Language.Lang) "zh") (hasPrefix (lower (.Language.Locale | default "")) "zh") -}}
+      {{- $hasZh = true -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+{{- if not $hasZh -}}
+  {{- $hasZh = gt (len (findRE `\p{Han}` (printf "%s %s" .Title (.RawContent | default "")))) 0 -}}
+{{- end -}}
+{{- if $hasZh -}}
+  {{- with resources.Get "css/noto-sans-sc.css" -}}
+    {{- $noto := . | resources.ExecuteAsTemplate "css/noto-sans-sc.css" $ | minify | fingerprint -}}
+    <link rel="stylesheet" href="{{ $noto.RelPermalink }}" integrity="{{ $noto.Data.Integrity }}">
+  {{- end -}}
+{{- end }}
+
 {{- /* Styles, inlined to remove the render-blocking request */ -}}
 {{- /* ExecuteAsTemplate so the @font-face URLs go through relURL — a literal
        /fonts/... would 404 on any site served from a sub-path. */ -}}
-{{- with resources.Get "css/nuno.css" }}
-  {{- $css := . | resources.ExecuteAsTemplate "css/nuno.css" $ | minify | fingerprint -}}
+{{- with resources.Get "css/maxos.css" }}
+  {{- $css := . | resources.ExecuteAsTemplate "css/maxos.css" $ | minify | fingerprint -}}
   <style>{{ $css.Content | safeCSS }}</style>
+{{- end }}
+
+{{- /* KaTeX, only where a page can contain math. The stylesheet and scripts are
+       served from static/katex so they are cached between pages and never
+       fetched from a third party. */ -}}
+{{- if partial "math-enabled.html" . }}
+<link rel="stylesheet" href="{{ "katex/katex.min.css" | relURL }}">
+<script defer src="{{ "katex/katex.min.js" | relURL }}"></script>
+<script defer src="{{ "katex/auto-render.min.js" | relURL }}"></script>
+{{- $macros := dict -}}
+{{- /* Case-sensitive macros come from data/katex.yaml. Site params are also
+       accepted, but Hugo lowercases their map keys, so uppercase macro names
+       only survive in the data file. */ -}}
+{{- with hugo.Data.katex }}{{ with .macros }}{{ $macros = merge $macros . }}{{ end }}{{ end }}
+{{- with .Site.Params.katex }}{{ with .macros }}{{ $macros = merge $macros . }}{{ end }}{{ end }}
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+  var root = document.querySelector('.prose') || document.body;
+  if (typeof renderMathInElement !== 'function' || !root) return;
+  renderMathInElement(root, {
+    delimiters: [
+      { left: '$$', right: '$$', display: true },
+      { left: '\\[', right: '\\]', display: true },
+      { left: '$', right: '$', display: false },
+      { left: '\\(', right: '\\)', display: false }
+    ],
+    macros: {{ $macros | jsonify | safeJS }},
+    throwOnError: false,
+    strict: false
+  });
+});
+</script>
 {{- end }}
 
 {{- /* Accent override must come AFTER the stylesheet: it sets the same :root

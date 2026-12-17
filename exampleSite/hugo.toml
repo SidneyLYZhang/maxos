@@ -1,17 +1,19 @@
-# nuno — exampleSite.
+# maxos — example site.
 #
-# This is a complete, self-contained demo site. Nothing here points outside the
-# repository, so it builds anywhere:
+# 这是完整、自包含的示例站。无需指向仓库外的任何地址即可构建：
 #
 #   cd exampleSite && hugo server --themesDir ../..
 #
-# Copy this file to your own site root as a starting point. Every params entry
-# below is optional — the commented defaults are what you get if you omit it.
+# 站点采用中文默认、英文在 /en/ 的双语结构。内容文件成对使用
+# `.zh.md` / `.en.md`；中文标题、英文 URL slug。语言级参数放在
+# `[languages.<lang>.params]`，会覆盖顶层 `[params]`。
 
-baseURL = "https://that-daniel.github.io/nuno/"
-locale = "en-gb"
-title = "nuno"
-theme = "nuno"
+baseURL = "https://sidneylzhang.github.io/maxos/"
+title = "maxos"
+theme = "maxos"
+
+defaultContentLanguage = "zh"
+defaultContentLanguageInSubdir = false
 
 enableRobotsTXT = true
 buildDrafts = false
@@ -26,14 +28,11 @@ buildExpired = false
   series = "series"
   tag = "tags"
 
-# JSON is the ⌘K search index and the theme needs it on the home page.
+# JSON 是站内搜索索引，首页需要生成它。
 [outputs]
   home = ["HTML", "RSS", "JSON"]
 
-# Drives the "Related reading" block under a post. Without this Hugo indexes
-# `keywords`, which this theme's front matter does not use, so the block would
-# simply never appear. Tags are the strongest signal; date only breaks ties, so
-# a recent post is preferred among equally related ones.
+# 相关阅读。使用标签、分类、系列和日期作为相似度信号。
 [related]
   threshold = 80
   includeNewer = true
@@ -58,80 +57,58 @@ buildExpired = false
     ordered = false
   [markup.goldmark.renderer]
     unsafe = true
+  # KaTeX 依赖 Goldmark 的 passthrough 扩展保住 TeX 原文。主题根目录也有同样
+  # 的配置，但站点定义了自己的 [markup] 表时要在这里再写一遍。
+  [markup.goldmark.extensions.passthrough]
+    enable = true
+    [markup.goldmark.extensions.passthrough.delimiters]
+      block = [['\[', '\]'], ['$$', '$$']]
+      inline = [['\(', '\)'], ['$', '$']]
   [markup.highlight]
-    # Class-based highlighting, so the theme's palettes drive the colours.
     noClasses = false
 
+# ---------------------------------------------------------------------------
+# 公共参数
+# ---------------------------------------------------------------------------
 [params]
-  # --- palette -------------------------------------------------------------
-  accent = "#e8b04b"      # dark-mode accent: mustard (default)
-  accentLight = ""        # empty = derive a darkened variant that clears 4.5:1
+  # --- 配色 ----------------------------------------------------------------
+  accent = "#e8b04b"      # 深色模式强调色：芥末黄
+  accentLight = ""        # 留空 = 自动推导一个在浅色背景上达到 4.5:1 的变体
   ground = "brown"        # brown | green
-  defaultTheme = "auto"   # dark | light | auto (auto follows the OS)
+  defaultTheme = "auto"   # dark | light | auto
 
-  # --- identity ------------------------------------------------------------
-  brand = "nuno"
-  # No `favicon` here on purpose: with it unset the theme probes assets/ for
-  # favicon.{ico,svg,png} and finds assets/favicon.png. Set params.favicon only
-  # for a file in static/ — it is resolved with relURL, not through the asset
-  # pipeline. If neither exists the theme emits no icon link at all, which beats
-  # a hardcoded /favicon.ico 404 on every page.
+  # --- 身份 ----------------------------------------------------------------
+  brand = "maxos"
   ogImage = "images/example-figure.png"
-  description = "A minimalist, dark-first Hugo theme. Nunito only, four palettes, no third-party requests."
-  tagline = "A Hugo theme, demonstrating itself."
-  copyright = "© 2026 · MIT licensed"
+  # 传播到社交平台的默认描述；各语言在 languages.<lang>.params 中覆盖。
+  description = "A minimalist, self-hosted Hugo theme for personal sites."
 
-  # params.portrait is deliberately unset so the About page shows the empty
-  # portrait frame — set it to an image under assets/ or static/ to fill it.
-
-  # --- posts ---------------------------------------------------------------
-  # A thin accent bar at the top of a post, tracking scroll. Off by default;
-  # on here so the demo shows it.
+  # --- 文章 ----------------------------------------------------------------
   readingProgress = true
+  # 阅读时间默认按中文 300 字/分钟、英文 220 词/分钟计算，可在文章里用
+  # readingMinutes 覆盖。代码块不计入。
+  readingCjkPerMinute = 300
+  readingWordsPerMinute = 220
 
-  # On a post in a multi-part series, the aside becomes Chapters/Contents tabs,
-  # and below 760px it moves into a sheet behind a floating "Outline" button.
-  # On by default; false restores a plain "On this page" aside everywhere.
-  # seriesPanel = true
-
-  # --- home ----------------------------------------------------------------
+  # --- 首页 ----------------------------------------------------------------
   postsOnHome = 6
-  # postsOnHomeMax renders further posts behind a "Show more" button. Unset (or
-  # at or below postsOnHome) it does nothing, which is the default.
-  # postsOnHomeMax = 12
-
-  # The home page is two independent switches, like theme × ground.
-  #   homeHeader: masthead (default) | profile — profile needs params.portrait
-  #   homeStyle:  grid (default) | ledger
-  # The demo ships four posts, so `grid` shows a row of three plus one; swap to
-  # `ledger` to see a style that takes any post count. homeGroupByYear splits a
-  # ledger under year headings, which needs more than one year to be worth it —
-  # every post here is 2026.
   homeHeader = "masthead"
   homeStyle = "grid"
   homeGroupByYear = false
-  masthead = 'Minimal<span class="accent">,</span><br>dark<br>by default.'
   mainSections = ["posts"]
-  DateFormat = "2 January 2006"
 
-  # --- sections ------------------------------------------------------------
-  # These two are only needed if you rename the sections. See the README: the
-  # directory can be called anything as long as its _index.md sets the matching
-  # `type`. The books section needs no param — nothing looks it up by name.
+  # --- 内容区 --------------------------------------------------------------
   certsSection = "certs"
   resumePath = "/resume"
-  certsKicker = "example data"
-  certHighlights = ["Professional", "Associate", "Foundations"]
-  # Label on the About page's resume row. This demo ships no PDF, so it points
-  # at the page rather than promising a download.
-  resumeLabel = "View resume"
+  aboutElsewhereRow = false
 
-  # --- comments ------------------------------------------------------------
-  # Off here on purpose: the demo's pitch is no third-party connections, and
-  # loading giscus on it would make that untrue. Uncomment and fill in all four
-  # ids from https://giscus.app to switch comments on. An incomplete block warns
-  # at build time and renders nothing.
-  #
+  # --- 媒体 ----------------------------------------------------------------
+  # 默认点击后才加载外部播放器（隐私与性能优先）。设为 true 会直接加载
+  # 所有嵌入；单个短代码也可以用 direct="true" 覆盖。
+  mediaDirect = false
+
+  # --- 代码块 --------------------------------------------------------------
+  # 评论默认关闭：示例站的卖点之一是普通页面不产生第三方请求。
   # [params.giscus]
   #   repo = "you/your-repo"
   #   repoId = "R_..."
@@ -139,40 +116,129 @@ buildExpired = false
   #   categoryId = "DIC_..."
 
   [params.author]
-    name = "that-daniel"
+    name = "maxos"
 
-  # The theme appends an RSS link itself, so do not list "rss" here — it would
-  # render the same link twice.
-  [[params.socialIcons]]
-    name = "github"
-    url = "https://github.com/that-daniel/nuno"
+# 主题会自动追加 RSS 链接，不要在这里重复列出 "rss"。
+[[params.socialIcons]]
+  name = "github"
+  url = "https://github.com/SidneyLYZhang/maxos"
 
-[menu]
-  [[menu.main]]
-    identifier = "posts"
-    name = "Writing"
-    url = "/posts/"
-    weight = 10
-  [[menu.main]]
-    identifier = "certs"
-    name = "Certs"
-    url = "/certs/"
-    weight = 20
-  [[menu.main]]
-    identifier = "books"
-    name = "Books"
-    url = "/books/"
-    weight = 30
-  [[menu.main]]
-    identifier = "resume"
-    name = "Resume"
-    url = "/resume/"
-    weight = 40
-  [[menu.main]]
-    identifier = "about"
-    name = "About"
-    url = "/about/"
-    weight = 50
+# ---------------------------------------------------------------------------
+# 中文（默认语言，根路径）
+# ---------------------------------------------------------------------------
+[languages]
+  [languages.zh]
+    label = "简体中文"
+    locale = "zh-CN"
+    weight = 1
+    title = "maxos"
+
+    [languages.zh.params]
+      description = "一个极简、深色优先、自托管的 Hugo 个人站点主题，支持中英文、LaTeX、AI 摘要、媒体嵌入与照片画廊。"
+      tagline = "让文字回到中心。"
+      copyright = "© 2026 · MIT 授权"
+      masthead = '极简<span class="accent">，</span><br>深色优先<br>的写作主题。'
+      DateFormat = "2006年1月2日"
+      dateFormatShort = "2006-01-02"
+      dateFormatMonth = "2006年1月"
+      dateFormatDay = "1月2日"
+      certsKicker = "示例数据"
+      certHighlights = ["专业级", "助理级", "基础级"]
+      resumeLabel = "查看简历"
+
+    [[languages.zh.menus.main]]
+      identifier = "posts"
+      name = "写作"
+      pageRef = "/posts"
+      weight = 10
+    [[languages.zh.menus.main]]
+      identifier = "projects"
+      name = "项目"
+      pageRef = "/projects"
+      weight = 20
+    [[languages.zh.menus.main]]
+      identifier = "books"
+      name = "阅读分享"
+      pageRef = "/books"
+      weight = 30
+    [[languages.zh.menus.main]]
+      identifier = "gallery"
+      name = "照片"
+      pageRef = "/gallery"
+      weight = 40
+    [[languages.zh.menus.main]]
+      identifier = "certs"
+      name = "证书"
+      pageRef = "/certs"
+      weight = 50
+    [[languages.zh.menus.main]]
+      identifier = "resume"
+      name = "简历"
+      pageRef = "/resume"
+      weight = 60
+    [[languages.zh.menus.main]]
+      identifier = "about"
+      name = "关于"
+      pageRef = "/about"
+      weight = 70
+
+  # -------------------------------------------------------------------------
+  # English（/en/）
+  # -------------------------------------------------------------------------
+  [languages.en]
+    label = "English"
+    locale = "en-GB"
+    weight = 2
+    title = "maxos"
+
+    [languages.en.params]
+      description = "A minimalist, dark-first, self-hosted Hugo theme for personal sites, with Chinese and English, LaTeX, AI summaries, media embeds and a photo gallery."
+      tagline = "Words first."
+      copyright = "© 2026 · MIT licensed"
+      masthead = 'Minimal<span class="accent">,</span><br>dark<br>by default.'
+      DateFormat = "2 January 2006"
+      dateFormatShort = "Jan 2, 2006"
+      dateFormatMonth = "Jan 2006"
+      dateFormatDay = "Jan 2"
+      certsKicker = "example data"
+      certHighlights = ["Professional", "Associate", "Foundations"]
+      resumeLabel = "View resume"
+
+    [[languages.en.menus.main]]
+      identifier = "posts"
+      name = "Writing"
+      pageRef = "/posts"
+      weight = 10
+    [[languages.en.menus.main]]
+      identifier = "projects"
+      name = "Projects"
+      pageRef = "/projects"
+      weight = 20
+    [[languages.en.menus.main]]
+      identifier = "books"
+      name = "Reading"
+      pageRef = "/books"
+      weight = 30
+    [[languages.en.menus.main]]
+      identifier = "gallery"
+      name = "Photos"
+      pageRef = "/gallery"
+      weight = 40
+    [[languages.en.menus.main]]
+      identifier = "certs"
+      name = "Certs"
+      pageRef = "/certs"
+      weight = 50
+    [[languages.en.menus.main]]
+      identifier = "resume"
+      name = "Resume"
+      pageRef = "/resume"
+      weight = 60
+    [[languages.en.menus.main]]
+      identifier = "about"
+      name = "About"
+      pageRef = "/about"
+      weight = 70
 
 [security.funcs]
   getenv = ["^HUGO_", "^CI$"]

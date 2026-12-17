@@ -1,4 +1,4 @@
-# nuno — English UI strings.
+# maxos — English UI strings.
 #
 # Copy this file to i18n/<lang>.toml in your own site (or in the theme, as a
 # pull request) and translate the values. Keys with `one` and `other` are
@@ -72,7 +72,7 @@ one = "Browse the one post →"
 other = "Browse all {{ .count }} posts →"
 
 # Result count above the list. Rendered by JavaScript, which cannot call i18n, so
-# these are handed to it pre-rendered via window.NUNO.i18n — and because Hugo
+# these are handed to it pre-rendered via window.maxos.i18n — and because Hugo
 # cannot pluralise a count it does not yet know, the two forms are separate keys
 # and `{n}` is substituted in the browser. Keep the `{n}` literal.
 [resultsCountOne]
@@ -113,6 +113,9 @@ other = "{{ .count }} min"
 [minutesRead]
 one = "{{ .count }} min read"
 other = "{{ .count }} min read"
+
+[summaryLabel]
+other = "Summary"
 
 # --- Comments ---------------------------------------------------------------
 
@@ -228,6 +231,9 @@ other = "Skills"
 [certStatusActive]
 other = "Active"
 
+[certStatusExpired]
+other = "Expired"
+
 [verifyCredential]
 other = "Verify credential"
 
@@ -245,7 +251,7 @@ one = "{{ .count }} in progress"
 other = "{{ .count }} in progress"
 
 [bookshelf]
-other = "Bookshelf"
+other = "Reading"
 
 # The bookMeta.status value the theme treats as "currently reading". Translating
 # this does NOT change what you write in front matter — keep that as "Reading".
@@ -284,6 +290,27 @@ other = "{{ .title }} — cover"
 
 [bookRated]
 other = "Rated {{ .rating }} out of 5"
+
+[bookStarted]
+other = "Started"
+
+[bookFinished]
+other = "Finished"
+
+[bookLinks]
+other = "Links"
+
+[bookStatusWant]
+other = "Want to read"
+
+[bookStatusReading]
+other = "Reading"
+
+[bookStatusRead]
+other = "Read"
+
+[bookStatusAbandoned]
+other = "Abandoned"
 
 # --- Resume -----------------------------------------------------------------
 
@@ -337,6 +364,96 @@ other = "The link may be old, or the page may have moved. Try the search, or sta
 
 [backHome]
 other = "Back home"
+
+# --- Projects ---------------------------------------------------------------
+
+[projects]
+other = "Projects"
+
+[projectsCount]
+one = "{{ .count }} project"
+other = "{{ .count }} projects"
+
+[projectStatus]
+other = "Status"
+
+[projectStack]
+other = "Stack"
+
+[projectLinks]
+other = "Links"
+
+[projectView]
+other = "View project"
+
+[projectOpen]
+other = "Open project"
+
+[projectStatusActive]
+other = "Active"
+
+[projectStatusWip]
+other = "In progress"
+
+[projectStatusArchived]
+other = "Archived"
+
+# --- Photo gallery ----------------------------------------------------------
+
+[photos]
+other = "Photos"
+
+[photoAlbum]
+other = "Photo album"
+
+[photoViewer]
+other = "Photo viewer"
+
+[photoAlbumsCount]
+one = "{{ .count }} album"
+other = "{{ .count }} albums"
+
+[photosCount]
+one = "{{ .count }} photo"
+other = "{{ .count }} photos"
+
+[albumOpen]
+other = "Open album"
+
+[photoOpen]
+other = "Open photo"
+
+[photoClose]
+other = "Close"
+
+[photoPrev]
+other = "Previous photo"
+
+[photoNext]
+other = "Next photo"
+
+[photoCounter]
+other = "{current} / {total}"
+
+# --- Media embeds -----------------------------------------------------------
+
+[mediaPlay]
+other = "Play video"
+
+[mediaPlayMusic]
+other = "Play music"
+
+[mediaLoadPlayer]
+other = "Click to load external player"
+
+[mediaLoadContent]
+other = "Load content"
+
+[mediaExternalNote]
+other = "Loads from an external platform."
+
+[mediaEmbedded]
+other = "Embedded content"
 
 # --- Shortcodes and code blocks ---------------------------------------------
 

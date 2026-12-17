@@ -3,6 +3,7 @@
 {{- $m := .Params.bookMeta | default dict -}}
 {{- $status := $m.status | default "Read" -}}
 {{- $reading := eq $status "Reading" -}}
+{{- $statusLabel := partial "book-status.html" $status -}}
 
 <header class="post__header">
   <div class="post__headline">
@@ -12,7 +13,7 @@
   </div>
   <div class="post__meta">
     <span>{{ .Date.Format (.Site.Params.DateFormat | default "January 2, 2006") }}</span>
-    <span>{{ $status }}</span>
+    <span>{{ $statusLabel }}</span>
   </div>
 </header>
 
@@ -42,14 +43,27 @@
       {{- with $m.published }}<div><dt>{{ i18n "bookPublished" }}</dt><dd>{{ . }}</dd></div>{{ end }}
       {{- with $m.pages }}<div><dt>{{ i18n "bookPages" }}</dt><dd>{{ . }}</dd></div>{{ end }}
       {{- with $m.isbn }}<div><dt>{{ i18n "bookIsbn" }}</dt><dd>{{ . }}</dd></div>{{ end }}
-      <div><dt>{{ i18n "bookStatus" }}</dt><dd>{{ $status }}</dd></div>
+      <div><dt>{{ i18n "bookStatus" }}</dt><dd>{{ $statusLabel }}</dd></div>
+      {{- with $m.started }}<div><dt>{{ i18n "bookStarted" }}</dt><dd>{{ (time .).Format ($.Site.Params.dateFormatShort | default "2006-01-02") }}</dd></div>{{ end }}
+      {{- with $m.finished }}<div><dt>{{ i18n "bookFinished" }}</dt><dd>{{ (time .).Format ($.Site.Params.dateFormatShort | default "2006-01-02") }}</dd></div>{{ end }}
       {{- with $m.genre }}<div><dt>{{ i18n "bookGenre" }}</dt><dd>{{ delimit . ", " }}</dd></div>{{ end }}
     </dl>
 
-    {{- with $m.goodreadsUrl }}
-      <a class="btn btn--ghost book__link" href="{{ . }}" target="_blank" rel="noopener noreferrer">
-        {{ i18n "bookViewOnGoodreads" }} <span aria-hidden="true">→</span>
-      </a>
+    {{- $links := $m.links | default slice -}}
+    {{- if or $m.goodreadsUrl $links }}
+    <div class="btn-row">
+      {{- with $m.goodreadsUrl }}
+        <a class="btn btn--ghost book__link" href="{{ . }}" target="_blank" rel="noopener noreferrer">
+          {{ i18n "bookViewOnGoodreads" }} <span aria-hidden="true">→</span>
+        </a>
+      {{- end }}
+      {{- range $i, $link := $links }}
+        <a class="btn {{ if and (eq $i 0) (not $m.goodreadsUrl) }}btn--accent{{ else }}btn--ghost{{ end }} book__link"
+           href="{{ $link.url }}" target="_blank" rel="noopener noreferrer">
+          {{ $link.label | default (i18n "bookLinks") }} <span aria-hidden="true">→</span>
+        </a>
+      {{- end }}
+    </div>
     {{- end }}
   </div>
 </section>

@@ -1,4 +1,4 @@
-/* nuno — theme toggles, typed masthead, table of contents, the series
+/* maxos — theme toggles, typed masthead, table of contents, the series
    panel and its mobile sheet, code copy.
    Deferred. Everything is feature-detected, so a failure in one block never
    takes the others down. */
@@ -18,13 +18,13 @@
 
   /* Strings come from i18n/*.toml via partials/scripts.html; the fallbacks keep
      the UI legible if that partial is ever missing. */
-  var T = (window.NUNO && window.NUNO.i18n) || {};
+  var T = (window.MAXOS && window.MAXOS.i18n) || {};
   function t(key, fallback) { return T[key] || fallback; }
 
   var store = (function () {
     try {
-      localStorage.setItem('nuno-t', '1');
-      localStorage.removeItem('nuno-t');
+      localStorage.setItem('maxos-t', '1');
+      localStorage.removeItem('maxos-t');
       return localStorage;
     } catch (e) {
       return null;
@@ -44,42 +44,42 @@
 
   function paintToggles() {
     var dark = theme() === 'dark';
-    $$('[data-nuno-theme-glyph]').forEach(function (el) {
+    $$('[data-maxos-theme-glyph]').forEach(function (el) {
       el.textContent = dark ? '☾' : '☀';
     });
-    $$('[data-nuno-theme-toggle]').forEach(function (el) {
+    $$('[data-maxos-theme-toggle]').forEach(function (el) {
       el.setAttribute('aria-label', dark
         ? t('toLight', 'Switch to light mode')
         : t('toDark', 'Switch to dark mode'));
     });
     var brown = ground() === 'brown';
-    $$('[data-nuno-ground-label]').forEach(function (el) {
+    $$('[data-maxos-ground-label]').forEach(function (el) {
       el.textContent = brown
         ? t('toGreen', 'Switch to green')
         : t('toBrown', 'Switch to brown');
     });
   }
 
-  $$('[data-nuno-theme-toggle]').forEach(function (btn) {
+  $$('[data-maxos-theme-toggle]').forEach(function (btn) {
     btn.addEventListener('click', function () {
       var next = theme() === 'dark' ? 'light' : 'dark';
       root.setAttribute('data-theme', next);
       root.style.colorScheme = next;
-      if (store) store.setItem('nuno-theme', next);
+      if (store) store.setItem('maxos-theme', next);
       paintToggles();
     });
   });
 
-  $$('[data-nuno-ground-toggle]').forEach(function (btn) {
+  $$('[data-maxos-ground-toggle]').forEach(function (btn) {
     btn.addEventListener('click', function () {
       var next = ground() === 'brown' ? 'green' : 'brown';
       root.setAttribute('data-ground', next);
-      if (store) store.setItem('nuno-ground', next);
+      if (store) store.setItem('maxos-ground', next);
       paintToggles();
     });
   });
 
-  $$('[data-nuno-kbd]').forEach(function (el) {
+  $$('[data-maxos-kbd]').forEach(function (el) {
     el.textContent = IS_MAC ? '⌘K' : 'Ctrl K';
   });
 
@@ -109,7 +109,7 @@
   function loadSearch() {
     if (searchPromise) return searchPromise;
     searchPromise = new Promise(function (resolve, reject) {
-      var cfg = window.NUNO || {};
+  var cfg = window.MAXOS || {};
       if (!cfg.search) return reject(new Error('no search bundle'));
       var s = document.createElement('script');
       s.src = cfg.search;
@@ -124,16 +124,16 @@
     /* Open synchronously when the bundle is already in. iOS only raises the
        keyboard for a focus() that is still inside the tap that asked for it,
        and a network round trip puts us well outside it. */
-    if (window.nunoSearch) {
-      window.nunoSearch.open();
+    if (window.maxosSearch) {
+      window.maxosSearch.open();
       return;
     }
     loadSearch().then(function () {
-      if (window.nunoSearch) window.nunoSearch.open();
+      if (window.maxosSearch) window.maxosSearch.open();
     }).catch(function () { /* search is an enhancement; ignore */ });
   }
 
-  $$('[data-nuno-search-open]').forEach(function (el) {
+  $$('[data-maxos-search-open]').forEach(function (el) {
     /* Warm the bundle on the press, before the click lands, so the click above
        almost always takes the synchronous path. Pointer events cover both mice
        and touch; the touchstart is for older iOS. */
@@ -168,9 +168,9 @@
   /* --- Typed masthead ---------------------------------------------------- */
 
   (function typer() {
-    var host = $('[data-nuno-typer]');
+    var host = $('[data-maxos-typer]');
     if (!host) return;
-    var payload = $('[data-nuno-quotes]', host);
+    var payload = $('[data-maxos-quotes]', host);
     var line = $('.typer__line', host);
     if (!payload || !line) return;
 
@@ -276,7 +276,7 @@
   /* --- Table of contents ------------------------------------------------- */
 
   (function toc() {
-    var nav = $('[data-nuno-toc]');
+    var nav = $('[data-maxos-toc]');
     var article = $('.prose');
     if (!nav || !article) return;
 
@@ -345,17 +345,17 @@
   /* --- Aside panel: Chapters / Contents ---------------------------------- */
 
   (function panel() {
-    var host = $('[data-nuno-panel]');
+    var host = $('[data-maxos-panel]');
     if (!host) return;
-    var tabs = $$('[data-nuno-tab]', host);
-    var panes = $$('[data-nuno-pane]', host);
+    var tabs = $$('[data-maxos-tab]', host);
+    var panes = $$('[data-maxos-pane]', host);
     /* A panel with no tab strip is a chapter list on its own — nothing to
        switch between, and no stored preference worth honouring. */
     if (tabs.length < 2) return;
 
     function select(name, focus) {
       tabs.forEach(function (tab) {
-        var on = tab.getAttribute('data-nuno-tab') === name;
+        var on = tab.getAttribute('data-maxos-tab') === name;
         tab.classList.toggle('is-active', on);
         tab.setAttribute('aria-selected', on ? 'true' : 'false');
         /* One stop in the tab order for the whole strip, per the ARIA tabs
@@ -364,16 +364,16 @@
         if (on && focus) tab.focus();
       });
       panes.forEach(function (pane) {
-        pane.hidden = pane.getAttribute('data-nuno-pane') !== name;
+        pane.hidden = pane.getAttribute('data-maxos-pane') !== name;
       });
       if (store) {
-        try { store.setItem('nuno-panel', name); } catch (e) { /* full or denied */ }
+        try { store.setItem('maxos-panel', name); } catch (e) { /* full or denied */ }
       }
     }
 
     tabs.forEach(function (tab, i) {
       tab.addEventListener('click', function () {
-        select(tab.getAttribute('data-nuno-tab'), false);
+        select(tab.getAttribute('data-maxos-tab'), false);
       });
       tab.addEventListener('keydown', function (e) {
         var next = -1;
@@ -383,7 +383,7 @@
         else if (e.key === 'End') next = tabs.length - 1;
         if (next < 0) return;
         e.preventDefault();
-        select(tabs[next].getAttribute('data-nuno-tab'), true);
+        select(tabs[next].getAttribute('data-maxos-tab'), true);
       });
     });
 
@@ -392,22 +392,22 @@
        about the page they happened to be on. */
     var saved = null;
     if (store) {
-      try { saved = store.getItem('nuno-panel'); } catch (e) { saved = null; }
+      try { saved = store.getItem('maxos-panel'); } catch (e) { saved = null; }
     }
-    if (saved && $('[data-nuno-pane="' + saved + '"]', host)) select(saved, false);
+    if (saved && $('[data-maxos-pane="' + saved + '"]', host)) select(saved, false);
   })();
 
   /* --- The panel's mobile sheet ------------------------------------------ */
 
   (function panelSheet() {
-    var fab = $('[data-nuno-sheet-open]');
-    var sheet = $('#nuno-sheet');
-    var slot = $('[data-nuno-sheet-slot]');
-    var panel = $('[data-nuno-panel]');
+    var fab = $('[data-maxos-sheet-open]');
+    var sheet = $('#maxos-sheet');
+    var slot = $('[data-maxos-sheet-slot]');
+    var panel = $('[data-maxos-panel]');
     var aside = $('.post__aside');
     if (!fab || !sheet || !slot || !panel || !aside) return;
 
-    /* Keep the 760px in step with the breakpoint in nuno.css that hides the
+    /* Keep the 760px in step with the breakpoint in maxos.css that hides the
        aside — the sheet exists only for the widths where the aside does not. */
     var narrow = window.matchMedia('(max-width: 760px)');
     /* The tag line follows the panel in the aside, so the panel goes back in
@@ -458,7 +458,7 @@
     else if (narrow.addListener) narrow.addListener(place);
 
     fab.addEventListener('click', open);
-    $$('[data-nuno-sheet-close]', sheet).forEach(function (el) {
+    $$('[data-maxos-sheet-close]', sheet).forEach(function (el) {
       el.addEventListener('click', close);
     });
 
@@ -498,7 +498,7 @@
   /* --- Reading progress -------------------------------------------------- */
 
   (function progress() {
-    var bar = $('[data-nuno-progress]');
+    var bar = $('[data-maxos-progress]');
     if (!bar) return;
     var ticking = false;
     /* scaleX rather than width: a transform is composited, so this does not
@@ -523,9 +523,9 @@
   /* --- Home: show more --------------------------------------------------- */
 
   (function showMore() {
-    var btn = $('[data-nuno-show-more]');
+    var btn = $('[data-maxos-show-more]');
     if (!btn) return;
-    var extras = $$('[data-nuno-extra]');
+    var extras = $$('[data-maxos-extra]');
     if (!extras.length) return;
 
     /* The extras ship visible and are hidden here, so a reader without
@@ -547,7 +547,7 @@
   /* --- Comments (giscus) -------------------------------------------------- */
 
   (function comments() {
-    var mount = $('[data-nuno-giscus]');
+    var mount = $('[data-maxos-giscus]');
     if (!mount) return;
     var d = mount.dataset;
     var ORIGIN = 'https://giscus.app';
@@ -608,9 +608,36 @@
     }
   })();
 
+  /* --- Click-to-load media embeds --------------------------------------- */
+
+  $$('[data-maxos-embed-open]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var wrap = btn.closest('[data-maxos-embed]');
+      if (!wrap) return;
+      var src = wrap.getAttribute('data-embed-src');
+      var title = wrap.getAttribute('data-embed-title') || '';
+      var inner = wrap.querySelector('.embed__inner');
+      if (!src || !inner) return;
+
+      var frame = document.createElement('iframe');
+      frame.src = src;
+      frame.title = title;
+      frame.loading = 'lazy';
+      frame.setAttribute('referrerpolicy', 'no-referrer-when-downgrade');
+      frame.setAttribute('allowfullscreen', '');
+      var allow = wrap.getAttribute('data-embed-allow');
+      if (allow) frame.setAttribute('allow', allow);
+
+      inner.innerHTML = '';
+      inner.appendChild(frame);
+      wrap.classList.add('is-loaded');
+      frame.focus();
+    });
+  });
+
   /* --- Copy buttons ------------------------------------------------------ */
 
-  $$('[data-nuno-copy]').forEach(function (btn) {
+  $$('[data-maxos-copy]').forEach(function (btn) {
     btn.addEventListener('click', function () {
       var block = btn.closest('.code');
       var pre = block && block.querySelector('pre');

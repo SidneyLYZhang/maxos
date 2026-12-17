@@ -20,13 +20,13 @@
   {{- if hasPrefix $src "http" -}}
     {{- $r := try (resources.GetRemote $src) -}}
     {{- if $r.Err -}}
-      {{- warnf "nuno: remote image unreachable, hotlinking instead: %s" $src -}}
+      {{- warnf "maxos: remote image unreachable, hotlinking instead: %s" $src -}}
     {{- else -}}
       {{- with $r.Value }}{{ $res = . }}{{ end -}}
     {{- end -}}
   {{- else -}}
     {{- with (resources.Get (strings.TrimPrefix "/" $src)) }}{{ $res = . }}{{ else }}
-      {{- warnf "nuno: image not found in assets, linking as-is (check the path and its case): %s" $src -}}
+      {{- warnf "maxos: image not found in assets, linking as-is (check the path and its case): %s" $src -}}
     {{- end -}}
   {{- end -}}
 {{- end -}}

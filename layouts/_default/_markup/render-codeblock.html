@@ -5,7 +5,7 @@
 <div class="code">
   <div class="code__bar">
     <span>{{ $lang }}</span>
-    <button class="code__copy" type="button" data-nuno-copy aria-label="{{ i18n "copyCodeAria" }}">{{ i18n "copy" }}</button>
+    <button class="code__copy" type="button" data-maxos-copy aria-label="{{ i18n "copyCodeAria" }}">{{ i18n "copy" }}</button>
   </div>
   {{- if .Type -}}
     {{ transform.Highlight $code .Type .Options }}

@@ -1,15 +1,15 @@
-/* nuno — search overlay. Loaded on first use, never on first paint. */
+/* maxos — search overlay. Loaded on first use, never on first paint. */
 (function () {
   'use strict';
 
   var MAX = 12;
   /* Strings arrive pre-rendered from i18n/*.toml via partials/scripts.html. */
-  var T = (window.NUNO && window.NUNO.i18n) || {};
-  var overlay = document.getElementById('nuno-search');
-  var input = document.getElementById('nuno-search-input');
-  var list = document.getElementById('nuno-search-results');
-  var countEl = document.querySelector('[data-nuno-search-count]');
-  var emptyTpl = document.getElementById('nuno-search-empty');
+  var T = (window.MAXOS && window.MAXOS.i18n) || {};
+  var overlay = document.getElementById('maxos-search');
+  var input = document.getElementById('maxos-search-input');
+  var list = document.getElementById('maxos-search-results');
+  var countEl = document.querySelector('[data-maxos-search-count]');
+  var emptyTpl = document.getElementById('maxos-search-empty');
   if (!overlay || !input || !list) return;
 
   var data = null;
@@ -27,7 +27,7 @@
 
   function load() {
     if (loading) return loading;
-    var url = (window.NUNO && window.NUNO.index) || '/index.json';
+    var url = (window.MAXOS && window.MAXOS.index) || '/index.json';
     loading = fetch(url)
       .then(function (r) { return r.json(); })
       .then(function (json) { data = json; return json; })
@@ -167,7 +167,7 @@
   input.addEventListener('input', onInput);
 
   Array.prototype.forEach.call(
-    overlay.querySelectorAll('[data-nuno-search-close]'),
+    overlay.querySelectorAll('[data-maxos-search-close]'),
     function (btn) { btn.addEventListener('click', close); }
   );
 
@@ -210,5 +210,5 @@
     }
   });
 
-  window.nunoSearch = { open: open, close: close };
+  window.maxosSearch = { open: open, close: close };
 })();

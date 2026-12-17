@@ -14,12 +14,13 @@
       <span class="kicker certs__issuer">{{ .Key }}</span>
       <div class="rows" style="border-top:0">
         {{- range .Pages }}
+          {{- $rt := partial "reading-time.html" . }}
           <a class="row" href="{{ .RelPermalink }}">
             <span class="row__text">
               <span class="row__title">{{ .Title }}</span>
               {{- with partial "excerpt.html" . }}<span class="row__excerpt">{{ . }}</span>{{ end }}
             </span>
-            <span class="row__meta">{{ .Date.Format "Jan 2" }}{{ if .ReadingTime }} · {{ i18n "minutes" (dict "count" .ReadingTime) }}{{ end }}</span>
+            <span class="row__meta">{{ .Date.Format ($.Site.Params.dateFormatDay | default "Jan 2") }}{{ if $rt }} · {{ i18n "minutes" (dict "count" $rt) }}{{ end }}</span>
           </a>
         {{- end }}
       </div>

@@ -23,14 +23,14 @@
 {{- $headers := slice "masthead" "profile" -}}
 {{- $header := $s.Params.homeHeader | default "masthead" -}}
 {{- if not (in $headers $header) -}}
-  {{- warnf "nuno: unknown params.homeHeader %q, falling back to \"masthead\" (one of: %s)" $header (delimit $headers ", ") -}}
+  {{- warnf "maxos: unknown params.homeHeader %q, falling back to \"masthead\" (one of: %s)" $header (delimit $headers ", ") -}}
   {{- $header = "masthead" -}}
 {{- end -}}
 
 {{- $styles := slice "grid" "ledger" -}}
 {{- $style := $s.Params.homeStyle | default "grid" -}}
 {{- if not (in $styles $style) -}}
-  {{- warnf "nuno: unknown params.homeStyle %q, falling back to \"grid\" (one of: %s)" $style (delimit $styles ", ") -}}
+  {{- warnf "maxos: unknown params.homeStyle %q, falling back to \"grid\" (one of: %s)" $style (delimit $styles ", ") -}}
   {{- $style = "grid" -}}
 {{- end -}}
 
@@ -53,7 +53,7 @@
   {{ partial (printf "home/%s.html" $style) (dict "recent" $recent "archive" $archive "page" . "visible" $n) }}
 
   {{- if gt (len $recent) $n }}
-    <button class="show-more" type="button" data-nuno-show-more hidden>{{ i18n "showMore" }}</button>
+    <button class="show-more" type="button" data-maxos-show-more hidden>{{ i18n "showMore" }}</button>
   {{- end }}
 
   {{- with $archive }}

@@ -17,15 +17,16 @@
 {{- $related := first $n ($pool.Related $page) -}}
 
 {{- with $related }}
-  <section class="related" aria-labelledby="nuno-related">
-    <span class="kicker" id="nuno-related">{{ i18n "relatedReading" }}</span>
+  <section class="related" aria-labelledby="maxos-related">
+    <span class="kicker" id="maxos-related">{{ i18n "relatedReading" }}</span>
     <div class="related__list">
       {{- range . }}
+        {{- $rt := partial "reading-time.html" . }}
         <a class="related__item" href="{{ .RelPermalink }}">
           <span class="related__title">{{ .LinkTitle }}</span>
           <span class="related__meta">
             {{- if not .Date.IsZero }}{{ .Date.Format (.Site.Params.DateFormat | default "January 2, 2006") }}{{ end }}
-            {{- if .ReadingTime }} · {{ i18n "minutes" (dict "count" .ReadingTime) }}{{ end }}
+            {{- if $rt }} · {{ i18n "minutes" (dict "count" $rt) }}{{ end }}
           </span>
         </a>
       {{- end }}

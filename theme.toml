@@ -1,13 +1,15 @@
-name = "nuno"
+name = "maxos"
 license = "MIT"
-licenselink = "https://github.com/that-daniel/nuno/blob/main/LICENSE"
-description = "Minimalist, dark-first personal blog theme. Nunito only, warm brown or deep green ground, one accent colour, typed masthead, ⌘K search."
-homepage = "https://github.com/that-daniel/nuno"
-demosite = "https://that-daniel.github.io/nuno/"
-tags = ["blog", "minimal", "dark", "personal", "fast", "responsive", "accessibility"]
-features = ["dark mode", "client-side search", "table of contents", "code copy", "certifications", "bookshelf", "resume", "multilingual", "comments"]
-min_version = "0.158.0"
+licenselink = "https://github.com/SidneyLYZhang/maxos/blob/main/LICENSE"
+description = "Minimalist, dark-first, self-hosted Hugo theme for personal sites: bilingual Chinese and English, LaTeX, AI summaries, click-to-load media, projects, reading shares and a photo gallery."
+homepage = "https://github.com/SidneyLYZhang/maxos"
+demosite = "https://sidneylzhang.github.io/maxos/"
+tags = ["blog", "minimal", "dark", "personal", "fast", "responsive", "accessibility", "multilingual", "chinese"]
+features = ["dark mode", "client-side search", "table of contents", "code copy", "certifications", "reading shares", "resume", "multilingual", "comments", "LaTeX", "AI summaries", "media embeds", "projects", "photo gallery"]
+min_version = "0.169.0"
 
 [author]
-  name = "that-daniel"
-  homepage = "https://github.com/that-daniel"
+  name = "SidneyLYZhang"
+  homepage = "https://github.com/SidneyLYZhang"
+
+# Upstream: nuno by that-daniel (https://github.com/that-daniel/nuno).

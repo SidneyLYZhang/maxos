@@ -29,8 +29,15 @@
   "resultOne"   (i18n "resultsCountOne")
   "resultMany"  (i18n "resultsCountMany")
 -}}
-<script>window.NUNO={index:{{ $searchURL }},search:{{ $searchJS }},i18n:{{ $strings }}};</script>
+<script>window.MAXOS={index:{{ $searchURL }},search:{{ $searchJS }},i18n:{{ $strings }}};</script>
 {{- with resources.Get "js/app.js" }}
   {{- $js := . | js.Build $opts | fingerprint -}}
   <script defer src="{{ $js.RelPermalink }}" integrity="{{ $js.Data.Integrity }}"></script>
+{{- end }}
+{{- /* The lightbox is only ever useful on an album page. */ -}}
+{{- if and .IsPage (or (eq .Type "gallery") .Params.photos) }}
+  {{- with resources.Get "js/gallery.js" }}
+    {{- $galleryJS := . | js.Build $opts | fingerprint -}}
+    <script defer src="{{ $galleryJS.RelPermalink }}" integrity="{{ $galleryJS.Data.Integrity }}"></script>
+  {{- end }}
 {{- end }}

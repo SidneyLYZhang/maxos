@@ -1,192 +1,144 @@
 # Changelog
 
-Notable changes to nuno.
+Notable changes to maxos. / maxos 的重要变更。
 
-Versions are git tags (`v0.2.0`), which is what Hugo Modules and submodule
-pinning both read. While the theme is `0.x`, a minor bump may carry a breaking
-change and will say so at the top of its section; patch releases never do. The
-other contract that matters is `min_version` in `theme.toml` — raising it is
-always a minor bump at least.
+Versions are git tags (`v0.1.0`). While the theme is `0.x`, a minor bump may carry a
+breaking change; patch releases do not. / 版本号是 git tag（`v0.1.0`）。主题处于
+`0.x` 阶段时，次版本号可能包含不兼容变更；补丁版本不会。
 
-## 0.3.0 — 2026-09-22
+This changelog starts with maxos v0.1.0. The original nuno changelog is preserved in
+the repository's earlier git history. / 本变更日志从 maxos v0.1.0 开始；原始 nuno
+变更日志保留在仓库更早的 git 历史中。
 
-A post already in a series looks different by default: its aside becomes
-Chapters/Contents tabs instead of a plain "On this page" list. Nothing else
-moves, posts in no series are untouched, and `params.seriesPanel = false`
-restores the old aside everywhere.
+## Unreleased
 
-### Added
+### English
 
-- **A series post now navigates its series from the aside.** The aside becomes
-  two tabs — **Chapters**, the whole series with the current part marked, and
-  **Contents**, the table of contents that used to sit there alone under "On
-  this page". The reader's choice of tab is remembered across posts. New
-  optional `seriesGroup` front matter breaks a long series into named sections;
-  the heading is emitted whenever the value changes as the list is walked, so
-  groups follow reading order rather than overriding it.
+Nothing yet.
 
-  Below 760px, where the aside is hidden, the panel moves into a sheet behind a
-  floating **Outline** button; it closes on Escape, on the scrim, and on any
-  table-of-contents link.
+### 中文
 
-  Posts in no series are unchanged, on every viewport. So is a reader with no
-  JavaScript, who still gets the inline series block under the post header.
-  `params.seriesPanel = false` restores the plain "On this page" aside
-  everywhere.
+暂无。
 
-### Changed
+## 0.1.0 — 2026-12-17
 
-- **A narrow screen now shows `postsOnHome` posts, not four.** The mobile
-  stylesheet cut the home list to four entries with `nth-child`, which
-  contradicted the param and — worse — outranked `[hidden]`, so "Show more"
-  revealed rows that stayed invisible. The cap is gone from both the grid and
-  the ledger; `postsOnHome` and `postsOnHomeMax` now govern every viewport.
-  Sites that liked the shorter mobile list can set `postsOnHome = 4`.
+### English
 
-### Fixed
+#### Added
 
-- **Tapping search on a phone now raises the keyboard.** The search bundle is
-  fetched on demand, so `focus()` ran a network round trip after the tap and
-  iOS, which only honours focus inside the gesture that asked for it, opened
-  the overlay without a keyboard. The bundle is now warmed on `pointerdown`
-  and the overlay opens synchronously on the click that follows.
+- A complete Simplified Chinese / English example site: `.zh.md` / `.en.md` content
+  pairs, per-language menus, dates, search indexes, UI strings, resume data and home
+  quotes.
+- Self-hosted Noto Sans SC subsets (101 `unicode-range` files) alongside Nunito, with
+  Chinese display typography rules and no Google Fonts request.
+- Self-hosted KaTeX for inline and display math (`$...$`, `$$...$$`, `\(...\)`,
+  `\[...\]`), per-page loading, Goldmark passthrough and case-sensitive macro
+  configuration in `data/katex.yaml`.
+- An optional AI summary CLI under `tools/` (OpenAI-compatible, mock, dry-run, check,
+  front-matter hash cache) that writes `summary` and `ai` metadata before a Hugo
+  build, plus CJK-aware reading-time estimates with `readingMinutes` overrides.
+- Click-to-load media shortcodes for YouTube (privacy-enhanced domain), Bilibili,
+  QQ Music and generic iframes, with optional posters, direct-load overrides and no
+  third-party iframe until activation.
+- New content types: a project showcase (`projects` section, two-column cards,
+  optional detail pages), personal reading shares on the books page (Douban/
+  Goodreads links, reading statuses and dates) and a photo gallery (album page
+  bundles, masonry, native dialog lightbox).
+- Bilingual configuration guides for Certs and About, front-matter comments in the
+  example content, and a CI/CD setup: GitHub Actions builds on Hugo 0.169.0 and
+  latest plus tools tests, Pages deployment with three home-style variants,
+  CHANGELOG-driven releases and Dependabot for Actions and the tools package.
+- Self-hosted fonts, KaTeX and lightbox code; ordinary pages make no third-party
+  requests until the reader activates an embed.
 
-## 0.2.2 — 2026-09-12
+#### Changed
 
-No breaking changes.
+- The fork is now **maxos**: theme metadata, module path, CSS filename and classes,
+  `data-*` attributes, storage keys, JavaScript globals and documentation were
+  renamed.
+- The example site defaults to Simplified Chinese at the root, with English under
+  `/en/`; URLs use English slugs.
+- Books are now framed as reading shares; the section title and menu use
+  "阅读分享 / Reading", while the `/books/` path is unchanged.
+- Certs status labels (`Active` / `Expired`) and book reading statuses are localised;
+  the bookshelf shows a status badge for non-read books.
+- The changelog is reset for maxos and is maintained in English and Chinese from
+  v0.1.0. The original nuno changelog remains in the earlier git history.
 
-### Added
+#### Breaking changes
 
-- **`hugo.toml` at the theme root declaring `[module.hugoVersion]`.**
-  themes.gohugo.io reads the supported Hugo range from there rather than from
-  `min_version` in `theme.toml`; the two are kept in step. It also improves the
-  failure on an old Hugo from a cryptic template error to
-  `Module "nuno" is not compatible with this Hugo version: Min 0.158.0`.
-  `extended` is deliberately unset — it was deprecated in 0.153.0.
+- Theme name: use `maxos` (and `theme = "maxos"` in site config). The module path is
+  `github.com/SidneyLYZhang/maxos`.
+- Internal identifiers changed from `nuno-*` to `maxos-*`, `window.NUNO` to
+  `window.MAXOS`, and the `nuno-t` / `nuno-theme` / `nuno-ground` localStorage keys to
+  their `maxos-*` equivalents. Sites with custom CSS, JavaScript or theme overrides
+  targeting the old names must update those references.
+- Minimum Hugo version is **0.169.0** (standard build); the theme no longer requires
+  the extended edition. Earlier Hugo releases are not supported.
+- Site-facing configuration and content front matter remain compatible; the changes
+  above affect theme identifiers, not existing book/cert/about page keys.
 
-- The demo now publishes one build per home style, so each can be linked
-  directly: `/ledger/`, `/profile/`, `/grouped/`. Real builds of the same
-  content under a subpath, not screenshots, so they cannot drift.
-- Dark and light screenshots in the README, referenced by absolute URL so they
-  render on themes.gohugo.io as well as on GitHub.
+#### Upgrading from nuno
 
-## 0.2.1 — 2026-09-12
+1. Move the theme to a directory named `maxos`, or import it via `theme = "maxos"` /
+   the Hugo module path.
+2. Update any custom CSS/JS that selects `.nuno-*`, `data-nuno-*`, `window.NUNO`, or
+   the old localStorage keys.
+3. Install Hugo 0.169.0 or newer. The standard build is enough.
+4. Optional: adopt the new bilingual content layout and the new project/gallery
+   sections.
 
-No breaking changes, but **one visible behaviour change**: the "Updated …"
-byline added in 0.2.0 is now off by default. If you were relying on it, set
-`params.showLastmod: true`.
+### 中文
 
-### Fixed
+#### 新增
 
-- **The "Updated …" byline no longer fires on commit noise.** It is now behind
-  `params.showLastmod`, off by default. Hugo's `.Lastmod` is not a claim that
-  the author revised anything: with `enableGitInfo`, the default
-  `frontmatter.lastmod` resolves `:git` first, so it is the last commit that
-  touched the file. On a site whose posts were bulk-imported, 0.2.0 told readers
-  every one of them had been updated on the import date. The README now explains
-  how to reorder `frontmatter.lastmod` if you want the line to mean author
-  intent. `article:modified_time` and JSON-LD `dateModified` are unchanged.
-- **A site-wide `comments: false` now works.** The giscus partial read
-  `.Params.comments`, which is page front matter only, so setting it in site
-  params did nothing. It now uses `.Param`, which falls back page → site, with a
-  page still able to override.
+- 完整的中英双语示例站：`.zh.md` / `.en.md` 成对内容，按语言切换的菜单、日期、搜索
+  索引、界面文案、简历数据与首页 quotes。
+- 自托管 Noto Sans SC 字体分片（101 个 `unicode-range` 文件），与 Nunito 并存，并
+  增加中文大标题排版规则；不请求 Google Fonts。
+- 自托管 KaTeX，支持行内与块级公式（`$...$`、`$$...$$`、`\(...\)`、`\[...\]`），
+  按页加载、Goldmark passthrough，以及 `data/katex.yaml` 中的大小写敏感宏配置。
+- `tools/` 下可选 AI 摘要 CLI（OpenAI 兼容接口、mock、dry-run、check、front matter
+  哈希缓存），在 Hugo 构建前写入 `summary` 与 `ai` 元数据；同时加入 CJK 感知的阅读
+  时间估计和 `readingMinutes` 手动覆盖。
+- 点击加载的媒体短代码：YouTube（隐私增强域名）、Bilibili、QQ 音乐与通用 iframe；
+  支持本地封面、单独设置直接加载，激活前不插入第三方 iframe。
+- 新内容类型：项目展示（`projects` section、两列卡片、可选详情页）、书籍页的个人
+  阅读分享（豆瓣/Goodreads 链接、阅读状态与日期）和照片画廊（相册 page bundle、
+  瀑布流、原生 `<dialog>` 灯箱）。
+- Certs 与 About 的中英双语配置指南、示例 front matter 注释，以及 CI/CD：
+  GitHub Actions 在 Hugo 0.169.0 与 latest 上构建并运行 tools 单测，Pages 部署主站
+  与三个主页样式变体，CHANGELOG 驱动发布，Dependabot 跟踪 Actions 与 tools 依赖。
+- 自托管字体、KaTeX 与灯箱代码；普通页面在读者点击嵌入内容前不会产生第三方请求。
 
-## 0.2.0 — 2026-09-12
+#### 变更
 
-No breaking changes: every addition below is opt-in or additive, and a site that
-upgrades without touching its config renders exactly as it did on 0.1.0.
+- 本 fork 更名为 **maxos**：主题元数据、模块路径、CSS 文件名与类名、`data-*`
+  属性、localStorage 键、JavaScript 全局变量和文档均已改名。
+- 示例站默认简体中文在根路径，英文在 `/en/`；URL 使用英文 slug。
+- 书籍页改为“个人阅读分享”，section 标题与菜单使用“阅读分享 / Reading”，路径
+  `/books/` 保持不变。
+- Certs 状态 `Active` / `Expired` 与书籍阅读状态已本地化；书架为非 `Read` 状态显示
+  状态角标。
+- 变更日志为 maxos 重新开始，并从 v0.1.0 起中英双语维护；原始 nuno 变更日志保留在
+  更早的 git 历史中。
 
-### Added
+#### 不兼容变更
 
-- **Home page styles — two independent switches.** `params.homeHeader`
-  (`masthead` | `profile`) picks the hero and `params.homeStyle` (`grid` |
-  `ledger`) picks the post list, the same shape as theme × ground. `profile` is
-  a portrait, name, bio and social row in place of the masthead; `ledger` is
-  numbered full-width rows, which unlike the grid never leaves a partial row.
-  `params.homeGroupByYear` splits a ledger under year headings. Each piece lives
-  in `layouts/partials/home/`, so a site can override one without forking
-  `index.html`. Unrecognised values warn and fall back. Existing sites need no
-  change: with the params unset the home page renders exactly as before.
-- `params.profileBio` sets the bio in the profile header; defaults to
-  `params.description`.
-- **Series navigation.** A post in a `series` lists every part with the current
-  one marked. Chronological unless every part sets `seriesOrder`; a series of
-  one renders nothing.
-- **Related posts** under each post, from Hugo's similarity index, restricted to
-  `mainSections`. Needs a `related` config to produce anything — see the README.
-  `params.relatedCount` caps it.
-- **Self-linking heading anchors**, via a render hook that keeps Hugo's own
-  anchor so the table of contents still resolves.
-- **`params.postsOnHomeMax`** renders further home posts behind a "Show more"
-  button. No second request, and no-JS gets the longer list.
-- **JSON-LD**: `BlogPosting` on posts, `WebSite` on the home page, nothing
-  elsewhere.
-- **`lastmod`** shows an "Updated …" byline and `article:modified_time`,
-  compared by calendar day.
-- **Multilingual head links** — `hreflang` alternates, `x-default`, `og:locale`,
-  and a nav language switcher listing only languages the page exists in.
-- **A print stylesheet.** Forced light palette, chrome dropped, external URLs
-  spelled out.
-- **Footnote styling** for Goldmark's markup, including a `:target` mark.
-- **`params.readingProgress`** — an optional scroll bar on posts.
-- **Releases.** Versions are git tags; pushing a `vX.Y.Z` tag publishes a GitHub
-  Release from the matching changelog section. A `go.mod` makes the module path
-  explicit, so `hugo mod get github.com/that-daniel/nuno@vX.Y.Z` resolves to the
-  tag rather than to a timestamped pseudo-version.
-- **Optional giscus comments.** Off unless configured, rendered on posts only,
-  disabled per page with `comments: false`, and never printed. The script is not
-  requested until the reader scrolls to it, so enabling comments costs nothing
-  on a page view that never reaches the bottom — the theme's only third-party
-  connection, made as late as possible. The embed follows the light/dark toggle.
-  An incomplete config warns at build time rather than shipping the empty box
-  giscus renders for one.
-- `CONTRIBUTING.md`, `CODE_OF_CONDUCT.md`, `SECURITY.md`, issue and pull request
-  templates, and Dependabot for the workflow actions.
+- 主题名：使用 `maxos`（站点配置写 `theme = "maxos"`）。模块路径为
+  `github.com/SidneyLYZhang/maxos`。
+- 内部标识从 `nuno-*` 改为 `maxos-*`，`window.NUNO` 改为 `window.MAXOS`，
+  `nuno-t` / `nuno-theme` / `nuno-ground` 等 localStorage 键改为对应的 `maxos-*`。
+  使用这些旧名称的自定义 CSS、JavaScript 或主题覆盖需要更新。
+- 最低 Hugo 版本为 **0.169.0**（标准版）；不再要求 extended 版本。更早的 Hugo
+  不再支持。
+- 站点配置与内容 front matter 保持兼容；上述变更针对主题标识符，不改变现有书籍/
+  证书/About 页面的字段。
 
-### Changed
+#### 从 nuno 升级
 
-- **The portrait and the social icon row moved into shared partials**
-  (`portrait.html`, `social-row.html`). The About page and the profile home
-  header now resolve `params.portrait` through the same lookup order — page
-  resource first, then `assets/` — rather than two copies that could drift. The
-  About page's rendered markup is unchanged.
-- **`min_version` raised from 0.146.0 to 0.158.0.** The theme now uses
-  `hugo.Data` and `.Language.Locale`; the APIs they replace are deprecated and
-  emit a warning on every build with Hugo 0.156+. Supporting both would have
-  meant version-gating three call sites and a config key, which is not worth it
-  in a theme this young. CI builds the floor and the latest release.
-- `exampleSite` config uses `locale` rather than the deprecated `languageCode`.
-
-### Fixed
-
-- **The table of contents highlight no longer strands on the wrong entry.** It
-  asked an `IntersectionObserver` which headings sat inside a band 10% of the
-  viewport tall, and only moved the highlight while one did. Any section taller
-  than that band scrolled its heading straight through, so the highlight stayed
-  on the *previous* section for the whole read — on a long post it never left
-  the first entry at all. It now tracks the last heading above the line below
-  the nav, computed on a throttled scroll, so there is always a correct answer.
-- GitHub now detects the MIT licence. The Nunito attribution moved out of
-  `LICENSE` — appended text stops licence scanners matching the file — and into
-  `NOTICE`.
-
-## 0.1.0 — 2026-09-12
-
-First public release, extracted from a theme originally written for one site.
-
-### Added
-
-- Four palettes: light/dark crossed with a warm brown or deep green ground, both
-  persisted and applied synchronously so there is no flash.
-- One accent colour with an automatically darkened light-mode variant, so accent
-  text clears 4.5:1 on the light grounds.
-- Typed masthead driven by `data/quotes.yaml`, server-rendered on line one so it
-  reads correctly with JavaScript off.
-- Lazy ⌘K search over titles, descriptions and tags; the bundle is fetched on
-  first use, never on first paint.
-- Sticky table of contents, copy buttons on code, build-time image pipeline,
-  prefetch on hover.
-- Optional certifications, bookshelf and resume sections.
-- Full internationalisation: every UI string in `i18n/en.toml`, including the
-  ones JavaScript renders.
-- Self-contained `exampleSite/`, CI, and Hugo themes gallery screenshots.
+1. 把主题目录命名为 `maxos`，或用 `theme = "maxos"` / Hugo module 路径导入。
+2. 更新任何选择 `.nuno-*`、`data-nuno-*`、`window.NUNO` 或旧 localStorage 键的自定义
+   CSS/JS。
+3. 安装 Hugo 0.169.0 或更新版本；标准版即可。
+4. 可选：采用新的双语内容布局，以及新的项目/画廊 section。

@@ -6,9 +6,9 @@
     {{- /* params.copyright wins. The fallback deliberately asserts no licence —
            that is the site owner's call, not the theme's. */ -}}
     <span>{{ $s.Params.copyright | default (printf "© %s %s" (now.Format "2006") (partial "author.html" . | default $s.Title)) }}</span>
-    <button class="ground-toggle" type="button" data-nuno-ground-toggle>
+    <button class="ground-toggle" type="button" data-maxos-ground-toggle>
       <span class="ground-toggle__dot" aria-hidden="true"></span>
-      <span data-nuno-ground-label>{{ i18n "switchToGreen" }}</span>
+      <span data-maxos-ground-label>{{ i18n "switchToGreen" }}</span>
     </button>
   </span>
 

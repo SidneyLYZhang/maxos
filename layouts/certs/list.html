@@ -35,7 +35,7 @@
             {{ partial "cert-badge.html" (dict "src" $m.badgeImage "alt" .Title "size" 44 "class" "cert__badge") }}
             <span class="cert__name">{{ partial "cert-name.html" . }}</span>
             <span class="cert__date">{{ partial "cert-date.html" . }}</span>
-            <span class="cert__status{{ if $active }} is-active{{ end }}">{{ $m.status | default (i18n "certStatusActive") }}</span>
+            <span class="cert__status{{ if $active }} is-active{{ end }}">{{ partial "cert-status.html" $m.status }}</span>
           </a>
         {{- end }}
       </div>

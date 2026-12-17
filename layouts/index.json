@@ -14,7 +14,7 @@
   {{- $cat := "" -}}
   {{- with (index (.Params.categories | default slice) 0) }}{{ $cat = . }}{{ end -}}
   {{- if not $cat }}{{ with (index $tags 0) }}{{ $cat = . }}{{ end }}{{ end -}}
-  {{- $meta := .Date.Format "Jan 2006" -}}
+  {{- $meta := .Date.Format ($.Site.Params.dateFormatMonth | default "Jan 2006") -}}
   {{- with $cat }}{{ $meta = printf "%s · %s" $meta . }}{{ end -}}
   {{- $entry := dict "t" .Title "d" $excerpt "u" .RelPermalink "m" $meta -}}
   {{- $extra := lower (trim (delimit (append (slice $cat) $tags) " ") " ") -}}

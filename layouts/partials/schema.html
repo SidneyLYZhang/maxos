@@ -35,7 +35,10 @@
   {{- end -}}
 
 {{- else if and $page.IsPage (in $sections $page.Type) (not $page.Date.IsZero) -}}
-  {{- $desc := $page.Description | default ($page.Summary | plainify | truncate 200) -}}
+  {{- $desc := $page.Description -}}
+  {{- if not $desc }}{{ with $page.RawSummary }}{{ $desc = . }}{{ end }}{{ end -}}
+  {{- if not $desc }}{{ $desc = $page.Summary | plainify | truncate 200 }}{{ end -}}
+  {{- $rt := partial "reading-time.html" $page -}}
   {{- $data = dict
     "@context" "https://schema.org"
     "@type" "BlogPosting"
@@ -51,8 +54,8 @@
   {{- end -}}
   {{- with $image }}{{ $data = merge $data (dict "image" .) }}{{ end -}}
   {{- with $page.Params.tags }}{{ $data = merge $data (dict "keywords" (delimit . ", ")) }}{{ end -}}
-  {{- if $page.ReadingTime }}
-    {{- $data = merge $data (dict "timeRequired" (printf "PT%dM" $page.ReadingTime)) -}}
+  {{- if $rt }}
+    {{- $data = merge $data (dict "timeRequired" (printf "PT%dM" $rt)) -}}
   {{- end -}}
 {{- end -}}
 

@@ -30,9 +30,10 @@
        aria-hidden because a screen reader already knows the scroll position;
        a live-updating percentage would be noise, not information. */ -}}
 {{- if and (.Site.Params.readingProgress | default false) $inSection }}
-<div class="progress" aria-hidden="true"><span class="progress__bar" data-nuno-progress></span></div>
+<div class="progress" aria-hidden="true"><span class="progress__bar" data-maxos-progress></span></div>
 {{- end }}
 
+{{- $rt := partial "reading-time.html" . -}}
 <header class="post__header">
   <div class="post__headline">
     {{- with (index (.Params.categories | default slice) 0) }}
@@ -48,7 +49,7 @@
   {{- $author := .Params.author | default (partial "author.html" .) -}}
   <div class="post__meta">
     <span>{{ .Date.Format (.Site.Params.DateFormat | default "January 2, 2006") }}</span>
-    {{- if .ReadingTime }}<span>{{ i18n "minutesRead" (dict "count" .ReadingTime) }}</span>{{ end }}
+    {{- if $rt }}<span>{{ i18n "minutesRead" (dict "count" $rt) }}</span>{{ end }}
     {{- /* Opt-in, because Hugo's .Lastmod is not a statement that the author
            revised anything. With enableGitInfo the default frontmatter.lastmod
            puts :git first, so Lastmod is the last commit that touched the file
@@ -65,6 +66,13 @@
   </div>
   {{- end }}
 </header>
+
+{{- with .RawSummary }}
+<section class="post__summary" aria-label="{{ i18n "summaryLabel" }}">
+  <span class="kicker">{{ i18n "summaryLabel" }}</span>
+  <p>{{ . }}</p>
+</section>
+{{- end }}
 
 {{- /* Wrapped when the panel is up, because then this block is saying the same
        thing twice on a wide screen. The wrapper — not the partial — is hidden,
@@ -86,7 +94,7 @@
       {{ partial "series-panel.html" (dict "page" . "series" $primary "toc" $toc "showToc" $showToc) }}
     {{- else }}
       <span class="kicker">{{ i18n "onThisPage" }}</span>
-      <div class="toc" data-nuno-toc>{{ $toc }}</div>
+      <div class="toc" data-maxos-toc>{{ $toc }}</div>
     {{- end }}
     {{- with .Params.tags }}
       <span class="post__tagged">{{ i18n "tagged" (dict "tags" (delimit . ", ")) }}</span>

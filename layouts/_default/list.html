@@ -11,12 +11,13 @@
   {{- if $pages.Pages }}
     <div class="rows">
       {{- range $pages.Pages }}
+        {{- $rt := partial "reading-time.html" . }}
         <a class="row" href="{{ .RelPermalink }}">
           <span class="row__text">
             <span class="row__title">{{ .Title }}</span>
             {{- with partial "excerpt.html" . }}<span class="row__excerpt">{{ . }}</span>{{ end }}
           </span>
-          <span class="row__meta">{{ .Date.Format "Jan 2, 2006" }}{{ if .ReadingTime }} · {{ i18n "minutes" (dict "count" .ReadingTime) }}{{ end }}</span>
+          <span class="row__meta">{{ .Date.Format ($.Site.Params.dateFormatShort | default "Jan 2, 2006") }}{{ if $rt }} · {{ i18n "minutes" (dict "count" $rt) }}{{ end }}</span>
         </a>
       {{- end }}
     </div>

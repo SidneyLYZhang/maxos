@@ -30,15 +30,15 @@
   {{- end -}}
 
   {{- if $missing -}}
-    {{- warnf "nuno: params.giscus is missing %s — comments not rendered. All four of repo, repoId, category, categoryId are required; find them at https://giscus.app" (delimit $missing ", ") -}}
+    {{- warnf "maxos: params.giscus is missing %s — comments not rendered. All four of repo, repoId, category, categoryId are required; find them at https://giscus.app" (delimit $missing ", ") -}}
   {{- else -}}
     {{- /* Giscus takes its own two-letter code; fall back to the site's. */ -}}
     {{- $lang := $g.lang | default (index (split $s.Language.Locale "-") 0) -}}
 
-    <section class="comments" aria-labelledby="nuno-comments-heading">
-      <span class="kicker" id="nuno-comments-heading">{{ i18n "comments" }}</span>
+    <section class="comments" aria-labelledby="maxos-comments-heading">
+      <span class="kicker" id="maxos-comments-heading">{{ i18n "comments" }}</span>
       <div class="comments__mount"
-           data-nuno-giscus
+           data-maxos-giscus
            data-repo="{{ $g.repo }}"
            data-repo-id="{{ $g.repoId }}"
            data-category="{{ $g.category }}"

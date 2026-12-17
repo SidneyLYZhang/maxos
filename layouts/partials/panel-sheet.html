@@ -15,22 +15,22 @@
 
 {{- $series := .series -}}
 
-<button class="panel-fab" type="button" data-nuno-sheet-open
-        aria-expanded="false" aria-controls="nuno-sheet">
+<button class="panel-fab" type="button" data-maxos-sheet-open
+        aria-expanded="false" aria-controls="maxos-sheet">
   {{ partial "panel-icon.html" (dict "name" "book") }}
   <span>{{ i18n "outlineOpen" }}</span>
 </button>
 
-<div class="sheet" id="nuno-sheet" hidden role="dialog" aria-modal="true"
-     aria-labelledby="nuno-sheet-title">
-  <div class="sheet__scrim" data-nuno-sheet-close></div>
+<div class="sheet" id="maxos-sheet" hidden role="dialog" aria-modal="true"
+     aria-labelledby="maxos-sheet-title">
+  <div class="sheet__scrim" data-maxos-sheet-close></div>
   <div class="sheet__panel">
     <div class="sheet__head">
       {{ partial "panel-icon.html" (dict "name" "book" "size" 18) }}
-      <p class="sheet__title" id="nuno-sheet-title">{{ $series.LinkTitle }}</p>
-      <button class="sheet__close" type="button" data-nuno-sheet-close
+      <p class="sheet__title" id="maxos-sheet-title">{{ $series.LinkTitle }}</p>
+      <button class="sheet__close" type="button" data-maxos-sheet-close
               aria-label="{{ i18n "outlineClose" }}">&times;</button>
     </div>
-    <div class="sheet__slot" data-nuno-sheet-slot></div>
+    <div class="sheet__slot" data-maxos-sheet-slot></div>
   </div>
 </div>

@@ -12,11 +12,11 @@
   {{- if hasPrefix . "http" -}}
     {{- $r := try (resources.GetRemote .) -}}
     {{- if $r.Err -}}
-      {{- warnf "nuno: cert badge unreachable, using placeholder: %s" . -}}
+      {{- warnf "maxos: cert badge unreachable, using placeholder: %s" . -}}
     {{- else if $r.Value -}}
       {{- $res = $r.Value -}}
     {{- else -}}
-      {{- warnf "nuno: cert badge not found, using placeholder: %s" . -}}
+      {{- warnf "maxos: cert badge not found, using placeholder: %s" . -}}
     {{- end -}}
   {{- else -}}
     {{- with (resources.Get .) }}{{ $res = . }}{{ end -}}

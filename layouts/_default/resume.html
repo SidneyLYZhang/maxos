@@ -3,7 +3,12 @@
        of prose. Falls back to page content if no data file is present. */ -}}
 {{ define "wrapclass" }}wrap--certs{{ end }}
 {{ define "main" }}
-{{- $r := hugo.Data.resume -}}
+{{- /* Language-scoped data first: data/<lang>/resume.yaml. The old top-level
+       data/resume.yaml stays as the fallback for single-language sites. */ -}}
+{{- $bundle := index hugo.Data .Site.Language.Lang -}}
+{{- $r := "" -}}
+{{- if $bundle }}{{ with index $bundle "resume" }}{{ $r = . }}{{ end }}{{ end -}}
+{{- if not $r }}{{ $r = hugo.Data.resume }}{{ end -}}
 
 {{- if not $r }}
   <header class="page-header">
