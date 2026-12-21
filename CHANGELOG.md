@@ -20,6 +20,57 @@ Nothing yet.
 
 暂无。
 
+## 0.2.2 — 2026-12-21
+
+### English
+
+#### Added
+
+- Added copy-ready callout, media-embed and syntax-highlighted YAML code examples to
+  both Kitchen Sink posts.
+
+#### Changed
+
+- Rewrote the Chinese and English Kitchen Sink samples for clearer prose and accurate
+  descriptions of the current theme, including click-to-load media, KaTeX macros and
+  code blocks.
+- Expanded the Chinese and English configuration guides to cover the home page and
+  appearance, palettes, navigation and footer, code blocks and prose elements,
+  archives and search, reading experience, resume, comments, SEO and outputs.
+- Corrected guide details for section type cascading, certificate sorting, About
+  icons, gallery image processing, reading time, AI-summary lengths and the demo URLs.
+
+#### Fixed
+
+- Code copy buttons now fall back to `execCommand("copy")` when the Clipboard API is
+  unavailable or denied, report success only when copying worked, and restore focus
+  after the fallback.
+- Untagged code blocks are now keyboard-focusable with a visible inset focus ring,
+  and light-theme syntax colours have stronger contrast.
+
+### 中文
+
+#### 新增
+
+- 中英文 Kitchen Sink 示例新增了可直接复制的 Callout、媒体嵌入与带语法高亮的
+  YAML 代码示例。
+
+#### 变更
+
+- 重写中英文 Kitchen Sink 的说明文字，让表达更自然、准确，并与当前主题的点击加载、
+  KaTeX 宏和代码块行为保持一致。
+- 补全中英文配置指南，覆盖首页与外观、配色、导航与页脚、代码块与正文元素、归档与
+  搜索、阅读体验、简历、评论、SEO 与输出。
+- 修正文档中关于 section type 级联、Certs 排序、About 图标、图库图片处理、阅读时间、
+  AI 摘要长度和演示站点链接的说明。
+
+#### 修复
+
+- 当 Clipboard API 不可用或被拒绝时，代码复制按钮会回退到 `execCommand("copy")`，
+  只在复制成功后显示反馈，并在回退后恢复焦点。
+- 无语言标识的代码块现在可通过键盘聚焦并显示内嵌焦点轮廓，浅色主题下语法高亮
+  对比度也已提高。
+
 ## 0.2.0 — 2026-12-17
 
 ### English

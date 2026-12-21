@@ -10,6 +10,6 @@
   {{- if .Type -}}
     {{ transform.Highlight $code .Type .Options }}
   {{- else -}}
-    <pre><code>{{ $code }}</code></pre>
+    <pre tabindex="0"><code>{{ $code }}</code></pre>
   {{- end -}}
 </div>

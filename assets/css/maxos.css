@@ -961,6 +961,7 @@ a:hover { color: var(--accent); }
   background: transparent;
 }
 .code pre code { font-family: inherit; font-size: inherit; background: none; padding: 0; }
+.code pre:focus-visible { outline-offset: -2px; border-radius: 0; }
 
 /* Callout */
 .callout {
@@ -2014,6 +2015,17 @@ html:has(dialog.lightbox[open]) { overflow: hidden; }
 .code .chroma .err { color: var(--ink); }
 .code .chroma .gd { color: var(--muted); }
 .code .chroma .gi { color: var(--accent); }
+/* Light surfaces need darker token colours to keep normal-size code readable. */
+html[data-theme="light"] .code .chroma :is(.k, .kc, .kd, .kn, .kp, .kr, .kt, .o, .ow) {
+  color: color-mix(in srgb, var(--accent) 75%, var(--ink));
+}
+html[data-theme="light"] .code .chroma :is(.s, .sa, .sb, .sc, .dl, .sd, .s2, .se, .sh, .si, .sx, .sr, .s1, .ss) {
+  color: color-mix(in srgb, var(--accent) 75%, var(--ink));
+  opacity: 1;
+}
+html[data-theme="light"] .code .chroma :is(.c, .ch, .cm, .c1, .cs, .cp, .cpf) {
+  color: color-mix(in srgb, var(--muted) 75%, var(--ink));
+}
 
 /* --- Reduced motion ---------------------------------------------------- */
 @media (prefers-reduced-motion: reduce) {

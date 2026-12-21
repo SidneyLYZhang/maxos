@@ -39,10 +39,10 @@ Write one file for each language: `content/certs/example-professional.zh.md` and
 | --- | --- | --- |
 | `title` | Yes | Full name shown in the list and on the detail page. |
 | `shortTitle` | No | Short name for the mobile list; when omitted, the theme derives one from a trailing parenthesised abbreviation in the title or from the title itself. |
-| `date` | Recommended | Content date. Used as the fallback for the list and detail pages when `earnedDate` is omitted. |
+| `date` | Recommended | Content date and page date. When `earnedDate` is omitted, the date displayed in lists and on the detail page falls back to it; grouping and sorting still read `earnedDate`, so set that field on every entry. |
 | `certMeta.issuer` | Yes (for grouping) | Issuer. The list groups by it, and the detail page uses it as both kicker and fact row. |
 | `certMeta.badgeImage` | No | Badge image. Give a path under `assets/` or a remote URL; a placeholder square is shown if it cannot be found. |
-| `certMeta.earnedDate` | No | Date earned (`YYYY-MM-DD`); falls back to the page `date` when omitted. |
+| `certMeta.earnedDate` | No | Date earned (`YYYY-MM-DD`). When omitted, the displayed date falls back to the page `date`, but sorting does not use that fallback. |
 | `certMeta.expiryDate` | No | Expiry date (`YYYY-MM-DD`); when omitted, the "Expires" row is not shown. |
 | `certMeta.status` | No | Keep the canonical English values `Active` / `Expired`. `Active` is highlighted; `Active` and `Expired` are shown in the interface language, other values are shown as-is; when omitted, the localised "Active" label is shown without highlighting. |
 | `certMeta.level` | No | Level, free text, shown in the meta row below the detail page title. |
@@ -58,12 +58,16 @@ and buttons are all generated automatically from `certMeta`.
 
 - The list page groups entries by `issuer`; groups are sorted by each group's latest
   `earnedDate` in descending order, and entries within a group are sorted by
-  `earnedDate` in descending order.
+  `earnedDate` in descending order. Sorting always reads `certMeta.earnedDate` and
+  never the `date` fallback.
 - When Certs pages exist, the About page generates a certifications row
   automatically, showing the certification count and the keywords in
   `params.certHighlights`. Related site parameters:
-  - `params.certsSection`: the Certs section name, default `certs`. When renaming it,
-    also set `type: certs` on `_index` so that the About page can find it.
+  - `params.certsSection`: the Certs section name, default `certs`; the About page
+    uses it to find the section and count certifications. When renaming the section,
+    update this parameter too, and add `type: certs` plus `cascade: { type: certs }` to
+    the section's `_index` (or set `type: certs` on every certification page) so both
+    the list and detail pages keep the certification layouts.
   - `params.certsKicker`: explanatory text appended to the list page kicker.
   - `params.certHighlights`: list of keywords shown in the About row.
 - If you do not want the certifications row on About, delete or rename the Certs

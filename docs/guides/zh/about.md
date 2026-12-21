@@ -23,7 +23,7 @@ heading: '<span class="about__title-part">极简。</span> <span class="about__t
 | 字段 | 必填 | 说明 |
 | --- | --- | --- |
 | `title` | 是 | 页面标题；没有设置 `heading` 时也用作标题回退。 |
-| `layout` | 是 | 写 `about` 才会使用 About 布局。没有写时，位于 `/about/` 的页面也会被识别为 About；显式写 `layout: single` 可以强制当普通页面处理。 |
+| `layout` | 否 | 建议写 `about` 以使用 About 布局；没有写 layout 时，位于 `/about/` 的页面也会被识别为 About。显式写 `layout: single` 可以强制当普通页面处理。 |
 | `heading` | 否 | 标题 HTML。主题按 HTML 渲染，可以用多个 `about__title-part` span 分段，`accent` 类突出其中一段。省略时依次回退到 `params.aboutHeading`、页面标题加一个强调色句点。 |
 | `portrait` | 否 | 本页肖像，覆盖站点 `params.portrait`。值按“页面资源 → `assets/`”的顺序查找。省略且站点也没有设置时，显示空相框。 |
 
@@ -78,8 +78,8 @@ About 页正文下方会自动出现若干行，不需要手写链接：
   url = "mailto:you@example.com"
 ```
 
-`name` 决定使用哪个内置图标（如 `github`、`email`、`rss`、`x` 等）；完整列表见
-`layouts/partials/social-icon.html`。
+`name` 决定使用哪个内置图标：`email`、`github`、`linkedin`、`rss`、`twitter`、
+`youtube` 和 `mastodon`。其他名称会回退为文字标签；`rss` 会自动追加，不要重复填写。
 
 ## 示例与注释模板
 

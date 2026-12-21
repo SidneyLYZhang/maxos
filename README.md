@@ -4,7 +4,7 @@ maxos 是一个极简、深色优先、自托管的 Hugo 个人站点主题，�
 [nuno](https://github.com/that-daniel/nuno) fork 后重新制作。仓库同时包含主题代码
 与一个可运行的中英双语示例站。
 
-- 演示站：<https://sidneylzhang.github.io/maxos/>
+- 演示站：<https://sidneylyzhang.github.io/maxos/>
 - 配置指南：[简体中文](docs/guides/zh/README.md) · [English](docs/guides/en/README.md)
 - [English README](README.en.md)
 

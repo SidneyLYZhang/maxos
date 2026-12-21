@@ -38,10 +38,10 @@ certMeta:
 | --- | --- | --- |
 | `title` | 是 | 列表和详情页显示的全称。 |
 | `shortTitle` | 否 | 手机列表的短名称；不写时会从标题末尾的括号缩写或标题本身推导。 |
-| `date` | 建议 | 内容日期。`earnedDate` 省略时，列表和详情页用它兜底。 |
+| `date` | 建议 | 内容日期，也是页面日期。`earnedDate` 省略时，列表和详情页的日期显示回退到它；但分组排序仍读取 `earnedDate`，建议每项都写明。 |
 | `certMeta.issuer` | 是（用于分组） | 颁发机构。列表按它分组，详情页同时用作 kicker 和事实行。 |
 | `certMeta.badgeImage` | 否 | 徽章图片。写 `assets/` 下的路径或远程 URL；找不到时显示占位方块。 |
-| `certMeta.earnedDate` | 否 | 获得日期（`YYYY-MM-DD`），省略时回退到页面 `date`。 |
+| `certMeta.earnedDate` | 否 | 获得日期（`YYYY-MM-DD`）。省略时，显示的日期回退到页面 `date`，但排序不会使用该回退值。 |
 | `certMeta.expiryDate` | 否 | 到期日期（`YYYY-MM-DD`）；省略时不显示“有效期至”。 |
 | `certMeta.status` | 否 | 建议保留规范英文值 `Active` / `Expired`。`Active` 会高亮；`Active` / `Expired` 会按界面语言显示，其他值原样显示；省略时显示本地化的“Active”且不高亮。 |
 | `certMeta.level` | 否 | 等级/级别，自由文本，显示在详情页标题下方的元信息行。 |
@@ -55,11 +55,14 @@ certMeta:
 ## 列表、排序与 About
 
 - 列表页按 `issuer` 分组；组与组之间按该组最新 `earnedDate` 倒序排列，
-  组内按 `earnedDate` 倒序。
+  组内按 `earnedDate` 倒序。排序始终只读取 `certMeta.earnedDate`，不会使用
+  `date` 的回退值。
 - About 页在存在 Certs 页面时会自动生成认证行，显示认证数量与
   `params.certHighlights` 中的关键词。相关站点参数：
-  - `params.certsSection`：Certs section 名，默认 `certs`。改名时同时给
-    `_index` 设 `type: certs`，About 页才会找到它。
+  - `params.certsSection`：Certs section 名，默认 `certs`；About 页用它查找栏目
+    并统计认证数量。改名时同步修改这个参数，并在 section 的 `_index` 写
+    `type: certs` 和 `cascade: { type: certs }`（或给每个认证子页单独写
+    `type: certs`），让列表和详情继续使用认证布局。
   - `params.certsKicker`：列表页 kicker 后面的说明文字。
   - `params.certHighlights`：About 行里显示的关键词列表。
 - 如果不想在 About 显示认证行，删除/改名 Certs 页面即可。

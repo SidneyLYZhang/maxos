@@ -26,7 +26,7 @@ repeat the About content.
 | Field | Required | Description |
 | --- | --- | --- |
 | `title` | Yes | Page title; also used as the heading fallback when `heading` is not set. |
-| `layout` | Yes | Set it to `about` to use the About layout. Without it, a page at `/about/` is still recognised as an About page; an explicit `layout: single` forces it to be treated as an ordinary page. |
+| `layout` | No | Setting it to `about` is recommended for the About layout. Without a layout, a page at `/about/` is still recognised as an About page; an explicit `layout: single` forces it to be treated as an ordinary page. |
 | `heading` | No | Heading HTML. The theme renders it as HTML, so you can use several `about__title-part` spans for the parts and the `accent` class to highlight one of them. When omitted, it falls back to `params.aboutHeading`, then to the page title plus a full stop in the accent colour. |
 | `portrait` | No | Portrait for this page, overriding the site's `params.portrait`. The value is resolved in the order "page resource, then `assets/`". When omitted and not set on the site either, an empty frame is shown. |
 
@@ -89,8 +89,9 @@ appended automatically, so do not list RSS again:
   url = "mailto:you@example.com"
 ```
 
-`name` chooses which built-in icon to use (for example `github`, `email`, `rss`, `x`
-and so on); see `layouts/partials/social-icon.html` for the full list.
+`name` chooses one of the built-in icons: `email`, `github`, `linkedin`, `rss`,
+`twitter`, `youtube` and `mastodon`. Any other name falls back to a text label; `rss`
+is appended automatically, so do not list it again.
 
 ## Examples and annotated templates
 

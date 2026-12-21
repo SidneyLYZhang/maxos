@@ -4,7 +4,7 @@ maxos is a minimalist, dark-first, self-hosted Hugo theme for personal sites. It
 was rebuilt from [nuno](https://github.com/that-daniel/nuno) and ships both the
 theme and a working Chinese / English example site.
 
-- Demo: <https://sidneylzhang.github.io/maxos/>
+- Demo: <https://sidneylyzhang.github.io/maxos/>
 - Guides: [English](docs/guides/en/README.md) · [简体中文](docs/guides/zh/README.md)
 - [中文 README](README.md)
 

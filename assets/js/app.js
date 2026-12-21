@@ -653,9 +653,8 @@
         }, 1600);
       };
 
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(text).then(done, function () {});
-      } else {
+      var legacyCopy = function () {
+        var previousFocus = document.activeElement;
         var ta = document.createElement('textarea');
         ta.value = text;
         ta.setAttribute('readonly', '');
@@ -663,8 +662,17 @@
         ta.style.opacity = '0';
         document.body.appendChild(ta);
         ta.select();
-        try { document.execCommand('copy'); done(); } catch (e) { /* no-op */ }
+        var copied = false;
+        try { copied = document.execCommand('copy'); } catch (e) { /* no-op */ }
         document.body.removeChild(ta);
+        if (previousFocus && typeof previousFocus.focus === 'function') previousFocus.focus();
+        if (copied) done();
+      };
+
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(done, legacyCopy);
+      } else {
+        legacyCopy();
       }
     });
   });
