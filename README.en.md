@@ -32,6 +32,15 @@ theme and a working Chinese / English example site.
   links, reading status, started/finished dates and first-person notes.
 - **Photo gallery**: album page bundles, a masonry layout, a native `<dialog>`
   lightbox, responsive images and keyboard navigation, with no lightbox library.
+- **Social icons**: 20 built-in 24×24 line-style SVG icons (including Bilibili,
+  Bluesky, X, Instagram, WeChat, Weibo, Zhihu and Xiaohongshu), with icon rows on
+  About and the profile header that wrap automatically. About fits at most eight
+  icons per desktop row and has no overall limit; each link can set
+  `showInFooter = false` to stay out of the desktop footer.
+- **Link list**: a standalone Links page with any number of custom groups defined in
+  the page's front matter. One-column rows separated by fine rules show a name, note
+  and host; external links open in a new tab. The example site includes bilingual
+  pages and navigation entries.
 - **Everything nuno already did**: dark-first palettes, ⌘K search, table of
   contents, code copy, series chapter navigation, certifications, resume, giscus
   comments (off by default), RSS and a JSON search index.
@@ -101,6 +110,7 @@ Bilingual content files:
 content/
 ├── _index.zh.md / _index.en.md
 ├── about.zh.md / about.en.md
+├── links.zh.md / links.en.md
 ├── posts/example.zh.md / example.en.md
 ├── books/example.zh.md / example.en.md
 ├── certs/example.zh.md / example.en.md
@@ -112,6 +122,7 @@ Copyable field templates live in:
 
 - Certs: `exampleSite/content/certs/example-associate.en.md`
 - About: `exampleSite/content/about.en.md`
+- Links: `exampleSite/content/links.en.md`
 - Reading shares: `exampleSite/content/books/the-pragmatic-shelf.en.md`
 - Projects: `exampleSite/content/projects/maxos.en.md`
 - Photo albums: `exampleSite/content/gallery/city-lights/index.en.md`
@@ -144,6 +155,9 @@ and exit codes.
 - **Content-driven**: projects, books, certifications and galleries are content
   files or page bundles, not data files. Resume and home quotes remain data files
   with language-scoped lookup.
+- **No link-list backend**: link groups live directly in the front matter of
+  `links.zh.md` / `links.en.md`; edit and rebuild. Each language can keep its own
+  groups and entries, with no database or browser-side management interface.
 - **QQ Music**: the official out-chain player is a single-song bar. For a
   playlist, use a generic `iframe` URL that you know can be embedded.
 - **Search scope**: site search still indexes `mainSections` (posts by default);

@@ -332,7 +332,7 @@ a:hover { color: var(--accent); }
   text-wrap: pretty;
 }
 /* Shares the About page's icon treatment; only the top padding differs. */
-.profile__social { display: flex; align-items: center; gap: 6px; }
+.profile__social { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 6px; }
 .profile__social-link {
   display: inline-flex;
   align-items: center;
@@ -431,7 +431,7 @@ a:hover { color: var(--accent); }
   margin-top: auto;
 }
 .foot__left { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
-.foot__links { display: flex; gap: 20px; font-weight: 700; }
+.foot__links { display: flex; flex-wrap: wrap; gap: 6px 20px; font-weight: 700; }
 .ground-toggle {
   display: inline-flex;
   align-items: center;
@@ -1291,8 +1291,9 @@ a:hover { color: var(--accent); }
    on hover, so they follow theme and ground without a second asset. */
 .about__social {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  gap: 6px;
+  gap: 2px 6px;
   padding-top: 4px;
 }
 .about__social-link {
@@ -1311,6 +1312,29 @@ a:hover { color: var(--accent); }
   border-color: var(--line);
 }
 .about__social-fallback { font-size: 13px; font-weight: 700; }
+
+/* --- Links ------------------------------------------------------------- */
+.wrap--links { gap: 56px; }
+.link-groups { display: flex; flex-direction: column; gap: 48px; }
+.link-group { display: flex; flex-direction: column; gap: 18px; }
+.link-group__head { display: flex; flex-direction: column; gap: 8px; }
+.link-group__title { font-size: 30px; line-height: 1.15; font-weight: 900; letter-spacing: -0.025em; }
+.link-group__desc { font-size: 15px; line-height: 1.55; color: var(--muted); max-width: 64ch; text-wrap: pretty; }
+.link-group__list { display: flex; flex-direction: column; border-top: 1px solid var(--line); }
+.link-row {
+  display: grid;
+  grid-template-columns: 220px minmax(0, 1fr) auto;
+  gap: 24px;
+  align-items: baseline;
+  padding: 18px 0;
+  border-bottom: 1px solid var(--line);
+}
+.link-row__name { font-size: 20px; line-height: 1.3; font-weight: 800; letter-spacing: -0.01em; text-wrap: pretty; }
+.link-row:hover .link-row__name { color: var(--accent); }
+.link-row__desc { font-size: 15px; line-height: 1.55; color: var(--muted); text-wrap: pretty; }
+.link-row__meta { display: inline-flex; align-items: baseline; justify-content: flex-end; gap: 12px; font-size: 13px; white-space: nowrap; color: var(--muted); }
+.link-row__arrow { color: var(--accent); font-size: 16px; font-weight: 800; }
+.links__empty { font-size: 17px; color: var(--muted); }
 
 /* --- Certs ------------------------------------------------------------- */
 .certs__header {
@@ -2060,6 +2084,13 @@ html[data-theme="light"] .code .chroma :is(.c, .ch, .cm, .c1, .cs, .cp, .cpf) {
   .about__title { font-size: 80px; }
   .page-title, .notfound__title { font-size: 72px; }
   .certs__group { grid-template-columns: 150px 1fr; gap: 28px; }
+  .link-row { grid-template-columns: 180px minmax(0, 1fr) auto; gap: 20px; }
+}
+
+/* Narrow tablet: keep every main-menu item visible, but tighten the spacing
+   so the added Links entry does not push the nav into the page padding. */
+@media (max-width: 900px) {
+  .nav { gap: 16px; font-size: 14px; }
 }
 
 /* --- Mobile ------------------------------------------------------------ */
@@ -2069,7 +2100,7 @@ html[data-theme="light"] .code .chroma :is(.c, .ch, .cm, .c1, .cs, .cp, .cpf) {
     padding: 40px var(--pad-x) 48px;
     gap: 40px;
   }
-  .wrap--post, .wrap--certs, .wrap--about, .wrap--list { gap: 32px; }
+  .wrap--post, .wrap--certs, .wrap--about, .wrap--list, .wrap--links { gap: 32px; }
   .wrap--404 { gap: 40px; }
 
   /* Nav */
@@ -2309,6 +2340,19 @@ html[data-theme="light"] .code .chroma :is(.c, .ch, .cm, .c1, .cs, .cp, .cpf) {
   .page-header__lead { font-size: 16px; }
   .row__title { font-size: 17px; }
   .row__excerpt { display: none; }
+
+  /* Links */
+  .link-groups { gap: 36px; }
+  .link-group { gap: 14px; }
+  .link-group__title { font-size: 23px; }
+  .link-row {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 4px 16px;
+    padding: 14px 0;
+  }
+  .link-row__name { font-size: 18px; }
+  .link-row__meta { grid-column: 2; grid-row: 1; gap: 8px; font-size: 12px; }
+  .link-row__desc { grid-column: 1 / -1; grid-row: 2; }
 }
 
 /* --- Chinese display typography ----------------------------------------

@@ -32,5 +32,7 @@ only if that page exists, so a site without a certifications section never shows
 empty Certs row.
 
 The social icons under the portrait come from `params.socialIcons` in the site
-config (for example `hugo.toml`); an RSS link is appended automatically, so do not
-list `rss` yourself.
+config (for example `hugo.toml`). The row wraps and has no overall limit; the example
+site configures 18 platforms. Entries with `showInFooter = false` stay on About and
+the profile header but not in the desktop footer. An RSS link is appended
+automatically, so do not list `rss` yourself.

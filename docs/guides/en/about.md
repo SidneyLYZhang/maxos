@@ -77,7 +77,9 @@ Related site parameters:
 ## Social icons
 
 The icons below the portrait in the right column come from `params.socialIcons`; RSS is
-appended automatically, so do not list RSS again:
+appended automatically, so do not list RSS again. The row wraps and has no overall
+limit: the 400px desktop column holds at most eight 40px icons per row, with a ninth
+moving to the next row. Narrower layouts fit fewer per row.
 
 ```toml
 [[params.socialIcons]]
@@ -85,13 +87,28 @@ appended automatically, so do not list RSS again:
   url = "https://github.com/your-name"
 
 [[params.socialIcons]]
+  name = "bilibili"
+  url = "https://space.bilibili.com/your-id"
+  showInFooter = false
+
+[[params.socialIcons]]
   name = "email"
   url = "mailto:you@example.com"
 ```
 
-`name` chooses one of the built-in icons: `email`, `github`, `linkedin`, `rss`,
-`twitter`, `youtube` and `mastodon`. Any other name falls back to a text label; `rss`
-is appended automatically, so do not list it again.
+`name` chooses one of 20 built-in icons: `email`, `github`, `linkedin`, `rss`, `x` (alias
+`twitter`), `mastodon`, `bluesky`, `bilibili`, `youtube`, `instagram`, `telegram`,
+`wechat`, `weibo`, `zhihu`, `douyin` (alias `tiktok`), `xiaohongshu`, `discord`,
+`threads`, `facebook` and `reddit`. They keep the 24×24 line style; Zhihu and
+Xiaohongshu use their glyphs inside the same outlined container. Any other name falls
+back to a text label; `rss` is appended automatically, so do not list it again.
+
+The same list also feeds the profile home header and the footer. To keep a platform out
+of the desktop footer, set `showInFooter = false` on that entry; omitting the field or
+setting it to `true` shows it there. About and the profile header always show the full
+list, and the theme always appends RSS. The example site configures 18 platforms for
+About (19 icons with the appended RSS) while the footer keeps only GitHub, Bilibili,
+Bluesky and RSS.
 
 ## Examples and annotated templates
 

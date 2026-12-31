@@ -47,3 +47,12 @@ Tools dependency (not redistributed)
 The optional AI summary CLI in tools/ depends on the npm package `yaml`
 (ISC licensed, https://github.com/eemeli/yaml). It is installed locally by
 pnpm and is not part of the published theme.
+
+Simple Icons (two glyph paths)
+------------------------------
+layouts/partials/social-icon.html
+
+The Zhihu and Xiaohongshu glyph paths are derived from Simple Icons
+(https://simpleicons.org/), released under CC0 1.0. The surrounding outlined
+containers are part of maxos. Platform names and marks remain trademarks of their
+respective owners and are used only to identify the linked platforms.

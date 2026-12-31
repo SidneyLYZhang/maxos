@@ -1,11 +1,13 @@
 # 内容与功能配置
 
 本指南覆盖面较全：多语言、首页与外观、中文字体、数学公式、代码块与正文元素、媒体嵌入、
-归档与搜索、阅读体验、AI 摘要与阅读时间、简历、评论、项目、阅读分享、照片画廊和 SEO。
-Certs 与 About 有单独的指南：
+归档与搜索、阅读体验、AI 摘要与阅读时间、简历、友情链接、评论、项目、阅读分享、
+照片画廊和 SEO。
+Certs、About 与 Links 有单独的指南：
 
 - [Certs 配置](certs.md)
 - [About 配置](about.md)
+- [Links 配置](links.md)
 
 主题的主要配置和示例内容在 `exampleSite/` 中；下文部分可选参数使用模板默认值，
 并未全部写入示例站配置。
@@ -132,9 +134,10 @@ lines:
 - `params.brand` 是导航栏左侧的站点名；省略时取 `baseURL` 去掉协议和首尾斜杠后的文字。
   主菜单来自每种语言的 `[[languages.<lang>.menus.main]]`；语言切换只显示已有翻译。
 - `params.copyright` 是页脚版权文字；省略时显示当前年份和作者名，没有作者时使用站点标题。
-- `params.socialIcons` 同时用于页脚链接、About 页和 profile 首页页头。可用图标与
-  `aboutElsewhereRow` 见 [About 配置](about.md#社交图标)；RSS 会自动追加，不要在
-  `socialIcons` 里重复添加 `rss`。
+- `params.socialIcons` 同时用于页脚链接、About 页和 profile 首页页头。可用图标、
+  自动换行规则、`showInFooter` 与 `aboutElsewhereRow` 见
+  [About 配置](about.md#社交图标)；RSS 会自动追加，不要在 `socialIcons` 里重复添加
+  `rss`。
 - 日期格式写在 `[languages.<lang>.params]`，使用 Hugo（Go）的时间布局：`DateFormat`
   用于正文署名等长日期，`dateFormatShort` 用于卡片和列表，`dateFormatMonth` 用于索引
   元信息和相册，`dateFormatDay` 用于归档页。示例站为两种语言都配置了这四个值。
@@ -627,6 +630,31 @@ languages: ["中文", "English"]
 
 所有顶层键都是可选的，缺少数据的区块会直接省略；`contact[].url`、`experience[].current`、
 `bullets` 和 `stack` 也都可省略。`highlights` 中的 `figure` 和 `label` 分别是数字与说明。
+
+## 友情链接
+
+在 `content/links.zh.md` / `content/links.en.md` 的 front matter 写 `layout: links`，
+就能得到独立的链接列表页。分组和条目直接写在页面的 `groups` 中，每种语言各自维护，
+不需要额外的数据文件：
+
+```yaml
+---
+title: "友情链接"
+layout: links
+groups:
+  - title: "朋友"
+    description: "可选的组说明。"
+    links:
+      - name: "Example"
+        url: "https://example.com/"
+        description: "可选的单条说明。"
+---
+```
+
+分组数量不限，按数组顺序显示；组内有效条目也不限数量。每组显示标题和可选说明，下面是
+单列细线列表：名称、说明、域名和箭头。外部链接在新标签页打开并显示去掉 `www.` 的
+域名，站内链接留在当前页。缺少 `title` 的分组、缺少 `name` 或 `url` 的条目会被跳过；
+没有任何有效链接时显示本地化空状态。完整字段与示例见 [Links 配置](links.md)。
 
 ## 评论
 

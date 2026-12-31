@@ -27,6 +27,13 @@ maxos 是一个极简、深色优先、自托管的 Hugo 个人站点主题，�
   与第一人称阅读笔记。
 - **照片画廊**：相册 page bundle、瀑布流、原生 `<dialog>` 灯箱、响应式图片与
   键盘导航，不依赖第三方灯箱库。
+- **社交图标**：内置 20 种 24×24 线稿 SVG 图标（含 Bilibili、Bluesky、X、
+  Instagram、微信、微博、知乎、小红书等），About 与 profile 页头的图标行自动换行。
+  About 单行最多 8 个图标、没有总数上限；每个链接可用 `showInFooter = false`
+  避免挤入桌面页脚。
+- **友情链接**：独立的 Links 页面，在页面 front matter 中定义任意多个自定义分组；
+  单列细线列表显示名称、说明和域名，外部链接在新标签页打开。示例站带中英文页面与
+  导航入口。
 - **保留原有能力**：深色优先、四套配色、⌘K 搜索、目录、代码复制、系列章节导航、
   认证、简历、giscus 评论（默认关闭）、RSS 与 JSON 搜索索引。
 
@@ -92,6 +99,7 @@ hugo mod get github.com/SidneyLYZhang/maxos
 content/
 ├── _index.zh.md / _index.en.md
 ├── about.zh.md / about.en.md
+├── links.zh.md / links.en.md
 ├── posts/example.zh.md / example.en.md
 ├── books/example.zh.md / example.en.md
 ├── certs/example.zh.md / example.en.md
@@ -103,6 +111,7 @@ content/
 
 - Certs：`exampleSite/content/certs/example-associate.zh.md`
 - About：`exampleSite/content/about.zh.md`
+- 友情链接：`exampleSite/content/links.zh.md`
 - 阅读分享：`exampleSite/content/books/the-pragmatic-shelf.zh.md`
 - 项目：`exampleSite/content/projects/maxos.zh.md`
 - 相册：`exampleSite/content/gallery/city-lights/index.zh.md`
@@ -131,6 +140,9 @@ node ai-summary.mjs --content-dir ../exampleSite/content
 - **阅读时间不用 AI**：AI 只写摘要；阅读时间由主题本地算法计算，保证可复现。
 - **内容驱动**：项目、书籍、认证和图库都使用内容文件/page bundle，而不是数据文件；
   Resume 和首页 quotes 仍使用按语言目录组织的数据文件。
+- **链接页不设后台**：友情链接分组直接保存在 `links.zh.md` / `links.en.md` 的
+  front matter 里，改完重新构建即可；中英文可以维护不同的分组和条目，不需要数据库或
+  浏览器端管理界面。
 - **QQ 音乐**：官方外链播放器目前是单曲条；歌单请使用你有办法嵌入的通用
   `iframe` 地址。
 - **搜索范围**：站内搜索仍只索引 `mainSections`（默认 `posts`），新栏目不会自动

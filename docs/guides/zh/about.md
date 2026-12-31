@@ -66,7 +66,9 @@ About 页正文下方会自动出现若干行，不需要手写链接：
 
 ## 社交图标
 
-右栏肖像下方的图标来自 `params.socialIcons`，RSS 会自动追加，不要重复写 RSS：
+右栏肖像下方的图标来自 `params.socialIcons`，RSS 会自动追加，不要重复写 RSS。图标行
+会自动换行，没有总数量上限：桌面端 400px 宽的栏位一行最多放 8 个 40px 图标，9 个
+起折到下一行；宽度变窄后每行数量随可用空间减少。
 
 ```toml
 [[params.socialIcons]]
@@ -74,12 +76,26 @@ About 页正文下方会自动出现若干行，不需要手写链接：
   url = "https://github.com/your-name"
 
 [[params.socialIcons]]
+  name = "bilibili"
+  url = "https://space.bilibili.com/your-id"
+  showInFooter = false
+
+[[params.socialIcons]]
   name = "email"
   url = "mailto:you@example.com"
 ```
 
-`name` 决定使用哪个内置图标：`email`、`github`、`linkedin`、`rss`、`twitter`、
-`youtube` 和 `mastodon`。其他名称会回退为文字标签；`rss` 会自动追加，不要重复填写。
+`name` 决定使用哪个内置图标，共 20 种：`email`、`github`、`linkedin`、`rss`、
+`x`（别名 `twitter`）、`mastodon`、`bluesky`、`bilibili`、`youtube`、`instagram`、
+`telegram`、`wechat`、`weibo`、`zhihu`、`douyin`（别名 `tiktok`）、`xiaohongshu`、
+`discord`、`threads`、`facebook`、`reddit`。都沿用 24×24 的线稿图标；Zhihu 与
+Xiaohongshu 使用嵌在线框内的字形。其他名称会回退为文字标签；`rss` 会自动追加，不要
+重复填写。
+
+同一个列表也供 profile 首页页头和页脚使用。某个平台不想出现在桌面页脚时，在该项设置
+`showInFooter = false`；省略该字段或设为 `true` 时仍然显示。About 与 profile 页头
+始终显示完整列表，RSS 也始终由主题追加。示例站为 About 配置了 18 个平台（连同自动
+追加的 RSS 共 19 个），页脚只显示 GitHub、Bilibili、Bluesky 和 RSS。
 
 ## 示例与注释模板
 

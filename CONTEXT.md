@@ -52,6 +52,18 @@ _Avoid_: gallery folder, slideshow
 A credential shown in the certifications section and referenced from the About page.
 _Avoid_: badge, certificate item
 
+**Social link**:
+A profile or contact destination configured in `params.socialIcons`. Its name selects an icon, and the same list feeds the About page, the profile home header and the footer.
+_Avoid_: social button, social media card
+
+**Link list page**:
+A standalone page using the Links layout, whose off-site and on-site links are grouped in that page's own front matter. It is static content with no runtime management interface, and each language owns its list.
+_Avoid_: friend-link database, bookmark manager
+
+**Link group**:
+An ordered collection of links on a link list page with a title and an optional description. Groups are author-defined rather than a fixed set of categories.
+_Avoid_: folder, category
+
 **Media embed**:
 An external video or music player placed in a page. Its placeholder is shown first and the third-party player loads only after the reader activates it.
 _Avoid_: iframe, video widget

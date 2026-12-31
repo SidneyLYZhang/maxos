@@ -349,6 +349,15 @@ other = "Resume"
 [aboutElsewhere]
 other = "Elsewhere"
 
+# --- Links ------------------------------------------------------------------
+
+[linksCount]
+one = "{{ .count }} link"
+other = "{{ .count }} links"
+
+[linksEmpty]
+other = "No links yet."
+
 # --- 404 --------------------------------------------------------------------
 
 [notFoundKicker]

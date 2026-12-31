@@ -119,9 +119,95 @@ buildExpired = false
     name = "maxos"
 
 # 主题会自动追加 RSS 链接，不要在这里重复列出 "rss"。
+# 这组示例故意放满 18 个平台，用来演示 About 页超过 15 个图标后的换行。
+# 请把 URL 换成你自己的主页；showInFooter = false 的条目只出现在 About 和
+# profile 页头，不会挤进桌面页脚。省略该字段等同于 true。
 [[params.socialIcons]]
   name = "github"
   url = "https://github.com/SidneyLYZhang/maxos"
+
+[[params.socialIcons]]
+  name = "bilibili"
+  url = "https://www.bilibili.com/"
+
+[[params.socialIcons]]
+  name = "bluesky"
+  url = "https://bsky.app/"
+
+[[params.socialIcons]]
+  name = "x"
+  url = "https://x.com/"
+  showInFooter = false
+
+[[params.socialIcons]]
+  name = "mastodon"
+  url = "https://mastodon.social/"
+  showInFooter = false
+
+[[params.socialIcons]]
+  name = "youtube"
+  url = "https://www.youtube.com/"
+  showInFooter = false
+
+[[params.socialIcons]]
+  name = "instagram"
+  url = "https://www.instagram.com/"
+  showInFooter = false
+
+[[params.socialIcons]]
+  name = "telegram"
+  url = "https://telegram.org/"
+  showInFooter = false
+
+[[params.socialIcons]]
+  name = "wechat"
+  url = "https://www.wechat.com/"
+  showInFooter = false
+
+[[params.socialIcons]]
+  name = "weibo"
+  url = "https://weibo.com/"
+  showInFooter = false
+
+[[params.socialIcons]]
+  name = "zhihu"
+  url = "https://www.zhihu.com/"
+  showInFooter = false
+
+[[params.socialIcons]]
+  name = "douyin"
+  url = "https://www.douyin.com/"
+  showInFooter = false
+
+[[params.socialIcons]]
+  name = "xiaohongshu"
+  url = "https://www.xiaohongshu.com/"
+  showInFooter = false
+
+[[params.socialIcons]]
+  name = "discord"
+  url = "https://discord.com/"
+  showInFooter = false
+
+[[params.socialIcons]]
+  name = "threads"
+  url = "https://www.threads.net/"
+  showInFooter = false
+
+[[params.socialIcons]]
+  name = "facebook"
+  url = "https://www.facebook.com/"
+  showInFooter = false
+
+[[params.socialIcons]]
+  name = "reddit"
+  url = "https://www.reddit.com/"
+  showInFooter = false
+
+[[params.socialIcons]]
+  name = "email"
+  url = "mailto:hello@example.com"
+  showInFooter = false
 
 # ---------------------------------------------------------------------------
 # 中文（默认语言，根路径）
@@ -176,6 +262,11 @@ buildExpired = false
       name = "简历"
       pageRef = "/resume"
       weight = 60
+    [[languages.zh.menus.main]]
+      identifier = "links"
+      name = "友链"
+      pageRef = "/links"
+      weight = 65
     [[languages.zh.menus.main]]
       identifier = "about"
       name = "关于"
@@ -234,6 +325,11 @@ buildExpired = false
       name = "Resume"
       pageRef = "/resume"
       weight = 60
+    [[languages.en.menus.main]]
+      identifier = "links"
+      name = "Links"
+      pageRef = "/links"
+      weight = 65
     [[languages.en.menus.main]]
       identifier = "about"
       name = "About"

@@ -26,4 +26,6 @@ heading: '<span class="about__title-part">极简。</span> <span class="about__t
 栏目页的站点不会显示空的“认证”行。
 
 肖像下方的社交图标来自站点配置里的 `params.socialIcons`（例如 `hugo.toml`）。
-RSS 会自动追加，不要在列表中重复填写。
+图标行会自动换行，没有总数量上限；示例站配置了 18 个平台。`showInFooter = false`
+的条目只出现在 About 和 profile 页头，不进入桌面页脚。RSS 会自动追加，不要在列表中
+重复填写。

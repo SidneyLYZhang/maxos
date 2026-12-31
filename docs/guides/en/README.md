@@ -13,17 +13,20 @@ hugo server --themesDir ../..
   certifications row on About.
 - [About configuration](about.md): `heading`, portrait, automatic summary rows and
   social icons.
+- [Links configuration](links.md): the standalone link list, custom groups, entry fields
+  and link behaviour.
 - [Content and features](features.md): the theme overview — multiple languages, the
   home page and appearance, palettes, navigation and footer, Chinese fonts, math,
   code blocks and prose elements, media embeds, archives and search, reading
-  experience, AI summaries and reading time, resume, comments, projects, reading
-  shares, the photo gallery, SEO and outputs, plus rename/migration and build
+  experience, AI summaries and reading time, resume, the link list, comments, projects,
+  reading shares, the photo gallery, SEO and outputs, plus rename/migration and build
   verification.
 
 The example site's pages are themselves templates you can copy:
 
 - `exampleSite/content/certs/example-associate.en.md`
 - `exampleSite/content/about.en.md`
+- `exampleSite/content/links.en.md`
 - `exampleSite/content/books/the-pragmatic-shelf.en.md`
 - `exampleSite/content/projects/maxos.en.md`
 - `exampleSite/content/gallery/city-lights/index.en.md`

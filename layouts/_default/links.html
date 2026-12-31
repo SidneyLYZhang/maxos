@@ -1,0 +1,80 @@
+{{- /* Link list. Groups and their entries live in the page's front matter, so
+       each language has its own list and no data directory is required:
+
+         layout: links
+         groups:
+           - title: "Friends"
+             description: "Optional group note"
+             links:
+               - name: "Example"
+                 url: "https://example.com/"
+                 description: "Optional note"
+
+       Any number of groups is allowed; a group without a title or without a
+       valid link (name and url are both required) is skipped. External links
+       open in a new tab and show their host; on-site links stay in the tab. */ -}}
+{{ define "wrapclass" }}wrap--links{{ end }}
+{{ define "main" }}
+{{- $groups := .Params.groups | default slice -}}
+{{- $total := 0 -}}
+{{- range $groups -}}
+  {{- if .title -}}
+    {{- range (.links | default slice) -}}
+      {{- if and .name .url }}{{ $total = add $total 1 }}{{ end -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+
+<header class="page-header">
+  <span class="kicker kicker--accent">{{ i18n "linksCount" (dict "count" $total) }}</span>
+  <h1 class="page-title">{{ .Title }}</h1>
+  {{- with .Content }}<div class="page-header__lead">{{ . }}</div>{{ end }}
+</header>
+
+<main id="main">
+  {{- if gt $total 0 }}
+  <div class="link-groups">
+    {{- range $i, $group := $groups }}
+      {{- $valid := 0 }}
+      {{- if $group.title -}}
+        {{- range ($group.links | default slice) -}}
+          {{- if and .name .url }}{{ $valid = add $valid 1 }}{{ end -}}
+        {{- end -}}
+      {{- end -}}
+      {{- if gt $valid 0 }}
+        {{- $id := printf "link-group-%d" (add $i 1) }}
+        <section class="link-group" aria-labelledby="{{ $id }}">
+          <header class="link-group__head">
+            <h2 class="link-group__title" id="{{ $id }}">{{ $group.title }}</h2>
+            {{- with $group.description }}<p class="link-group__desc">{{ . }}</p>{{ end }}
+          </header>
+          <div class="link-group__list">
+            {{- range ($group.links | default slice) }}
+              {{- if and .name .url }}
+                {{- $url := .url -}}
+                {{- $external := or (hasPrefix $url "http://") (hasPrefix $url "https://") (hasPrefix $url "//") -}}
+                {{- $host := "" -}}
+                {{- if $external -}}
+                  {{- with urls.Parse $url }}{{ $host = strings.TrimPrefix "www." .Host }}{{ end -}}
+                {{- end -}}
+                <a class="link-row" href="{{ $url }}"{{ if $external }} target="_blank" rel="noopener noreferrer"{{ end }}>
+                  <span class="link-row__name">{{ .name }}</span>
+                  {{- with .description }}<span class="link-row__desc">{{ . }}</span>{{ else }}<span class="link-row__desc"></span>{{ end }}
+                  <span class="link-row__meta">
+                    {{- with $host }}<span class="link-row__host">{{ . }}</span>{{ end }}
+                    <span class="link-row__arrow" aria-hidden="true">{{ if $external }}↗{{ else }}→{{ end }}</span>
+                    {{- if $external }}<span class="sr-only"> {{ i18n "opensInNewTab" }}</span>{{ end }}
+                  </span>
+                </a>
+              {{- end }}
+            {{- end }}
+          </div>
+        </section>
+      {{- end }}
+    {{- end }}
+  </div>
+  {{- else }}
+    <p class="links__empty">{{ i18n "linksEmpty" }}</p>
+  {{- end }}
+</main>
+{{ end }}

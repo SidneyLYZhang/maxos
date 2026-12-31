@@ -3,11 +3,12 @@
 This guide covers the theme's main content and site features: multiple languages,
 the home page and appearance, Chinese fonts, math, code blocks and prose elements,
 media embeds, archives and search, reading experience, AI summaries and reading
-time, the resume, comments, projects, reading shares, the photo gallery and SEO.
-Certs and About have their own guides:
+time, the resume, the link list, comments, projects, reading shares, the photo gallery
+and SEO. Certs, About and Links have their own guides:
 
 - [Certs configuration](certs.md)
 - [About configuration](about.md)
+- [Links configuration](links.md)
 
 The main configuration and example content live in `exampleSite/`; some optional
 parameters below use template defaults and are not all set in the example site.
@@ -152,9 +153,9 @@ With reduced motion enabled, the typed line is shown static instead of rotating.
 - `params.copyright` sets the footer text. When omitted it shows the current year
   and author name, or the site title when no author is configured.
 - `params.socialIcons` is used by the footer links and by the icon row on About and
-  the profile home header. For the available icons and `aboutElsewhereRow`, see
-  [About configuration](about.md#social-icons). RSS is appended automatically, so
-  do not list `rss` in `socialIcons` again.
+  the profile home header. For the available icons, wrapping rules, `showInFooter`
+  and `aboutElsewhereRow`, see [About configuration](about.md#social-icons). RSS is
+  appended automatically, so do not list `rss` in `socialIcons` again.
 - Date formats live under `[languages.<lang>.params]` and use Hugo's (Go's) time
   layouts: `DateFormat` for long dates such as the post byline, `dateFormatShort`
   for cards and lists, `dateFormatMonth` for index metadata and albums, and
@@ -722,6 +723,34 @@ languages: ["English", "Chinese"]
 Every top-level key is optional, and sections with no data are omitted; `contact[].url`,
 `experience[].current`, `bullets` and `stack` are optional too. In `highlights`,
 `figure` is the figure and `label` its explanation.
+
+## Link list
+
+Add `layout: links` to the front matter of `content/links.zh.md` / `content/links.en.md`
+to get a standalone link list page. Groups and entries live directly in the page's
+`groups` array, so each language maintains its own list without a separate data file:
+
+```yaml
+---
+title: "Links"
+layout: links
+groups:
+  - title: "Friends"
+    description: "Optional group note."
+    links:
+      - name: "Example"
+        url: "https://example.com/"
+        description: "Optional entry note."
+---
+```
+
+There is no limit on groups or valid entries, and they appear in array order. Each group
+shows its title and optional note above a single-column list separated by fine rules:
+name, note, host and arrow. External links open in a new tab and show the host without
+`www.`; on-site links stay in the current tab. Groups without a `title` and entries
+without both `name` and `url` are skipped, and a page with no valid entries shows a
+localised empty state. See [Links configuration](links.md) for the complete field
+reference and examples.
 
 ## Comments
 

@@ -1,6 +1,10 @@
 {{- /* Display name for a social link. `title` would give "Github". */ -}}
 {{- $names := dict
   "email" "Email" "github" "GitHub" "linkedin" "LinkedIn" "rss" "RSS"
-  "twitter" "Twitter" "x" "X" "mastodon" "Mastodon" "youtube" "YouTube"
-  "instagram" "Instagram" "bluesky" "Bluesky" "telegram" "Telegram" -}}
+  "x" "X" "twitter" "Twitter" "mastodon" "Mastodon" "bluesky" "Bluesky"
+  "bilibili" "Bilibili" "youtube" "YouTube" "instagram" "Instagram"
+  "telegram" "Telegram" "wechat" "WeChat" "weibo" "Weibo" "zhihu" "Zhihu"
+  "douyin" "Douyin" "tiktok" "TikTok" "xiaohongshu" "Xiaohongshu"
+  "discord" "Discord" "threads" "Threads" "facebook" "Facebook"
+  "reddit" "Reddit" -}}
 {{- index $names (lower .) | default (title .) -}}

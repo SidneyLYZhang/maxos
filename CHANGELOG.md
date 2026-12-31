@@ -20,6 +20,77 @@ Nothing yet.
 
 暂无。
 
+## 0.3.0 — 2026-12-31
+
+### English
+
+#### Added
+
+- Expanded the built-in social SVG set to 20 icons: Email, GitHub, LinkedIn, RSS,
+  X/Twitter, Mastodon, Bluesky, Bilibili, YouTube, Instagram, Telegram, WeChat, Weibo,
+  Zhihu, Douyin/TikTok, Xiaohongshu, Discord, Threads, Facebook and Reddit. `twitter`
+  and `tiktok` reuse the X and Douyin marks while each name keeps its own accessible
+  label.
+- Added the standalone Links page (`layout: links`) with any number of custom groups
+  defined in page front matter, bilingual sample pages and navigation entries. A group
+  can carry a description and entries with a name, URL and optional note. External
+  links open in a new tab and show their host; on-site links stay in the tab. Groups
+  without titles and entries missing a name or URL are skipped, and an empty list shows
+  a localised message.
+- Added `showInFooter` to each `params.socialIcons` entry. It defaults to shown; set
+  `false` to keep a platform on About and the profile header without adding it to the
+  desktop footer. The example site now configures 18 social links (19 icons with the
+  automatic RSS) and keeps the footer to three platforms plus RSS.
+- Added bilingual Links guides, annotated example pages, a Simple Icons CC0 notice for
+  the Zhihu and Xiaohongshu glyphs, and link-list and social-icon entries in the theme
+  metadata.
+
+#### Changed
+
+- The About and profile social rows now wrap. The 400px desktop About column fits at
+  most eight 40px icons per row and has no overall limit. Footer links also wrap, while
+  sites with a short single-row list keep their existing layout.
+- Social names that were recognised but had no icon (`x`, `instagram`, `bluesky`,
+  `telegram`) now render icons; Twitter uses the X mark.
+- Tightened main-navigation spacing below 900px so the new Links item keeps every
+  desktop menu entry visible without horizontal scrolling on narrow tablets.
+
+#### Fixed
+
+- About no longer overflows when more than eight social icons are configured, and
+  platforms that used to fall back to text now have built-in icons.
+
+### 中文
+
+#### 新增
+
+- 内置社交 SVG 图标扩展到 20 种：Email、GitHub、LinkedIn、RSS、X/Twitter、Mastodon、
+  Bluesky、Bilibili、YouTube、Instagram、Telegram、微信、微博、知乎、抖音/TikTok、
+  小红书、Discord、Threads、Facebook、Reddit。`twitter`、`tiktok` 分别复用 X、抖音
+  图形，各名称保留自己的无障碍标签。
+- 新增独立友情链接页（`layout: links`）：在页面 front matter 中定义任意多个自定义
+  分组，并提供中英文示例页面和导航入口。分组可带说明，组内条目包含名称、URL 和可选
+  描述。外部链接在新标签页打开并显示域名，站内链接留在当前页。缺少标题的分组、缺少
+  名称或 URL 的条目会被跳过，空列表显示本地化提示。
+- 为每个 `params.socialIcons` 条目新增 `showInFooter`。默认显示；设为 `false` 时
+  只从桌面页脚隐藏，About 与 profile 页头仍保留。示例站现在配置 18 个社交链接（连同
+  自动追加的 RSS 共 19 个），页脚只保留 3 个平台与 RSS。
+- 新增中英文 Links 配置指南、带注释的示例页面、Zhihu 与 Xiaohongshu 字形的 Simple
+  Icons CC0 声明，并在主题元数据中加入链接页与社交图标特性。
+
+#### 变更
+
+- About 与 profile 页头的社交图标行现在自动换行。400px 宽的桌面 About 栏位单行最多
+  8 个 40px 图标，不设总数上限。页脚链接也会换行，保持原有少量图标的单行布局。
+- 之前能识别但没有图标的社交名称（`x`、`instagram`、`bluesky`、`telegram`）现在会
+  渲染图标；Twitter 使用 X 标志。
+- 在 900px 以下收紧主导航间距，新增“友链”后窄平板仍能显示全部桌面菜单项且不会
+  横向滚动。
+
+#### 修复
+
+- 配置超过 8 个社交图标时 About 不再溢出；此前退化成文字的平台现在都有对应内置图标。
+
 ## 0.2.2 — 2026-12-21
 
 ### English
